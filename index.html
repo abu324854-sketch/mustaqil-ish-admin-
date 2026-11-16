@@ -299,7 +299,9 @@ tr:last-child td{border-bottom:0}
 
 <script>
 /* ============================ SOZLAMA ============================ */
-const ADMIN_EMAIL = 'admin@eduprojects.uz';   // Firebase Auth'da shu email bilan foydalanuvchi yarating (parol = admin kodi)
+const AUTH_MODE = 'pin';            // 'pin' = parol shu faylda (Firebase Auth kerak emas) | 'firebase' = Firebase Auth orqali (xavfsizroq)
+const ADMIN_PIN = '2007080411';     // 'pin' rejimida admin kodi (parolni shu yerda o'zgartirasiz)
+const ADMIN_EMAIL = 'admin@eduprojects.uz';   // faqat 'firebase' rejimida   // Firebase Auth'da shu email bilan foydalanuvchi yarating (parol = admin kodi)
 const MAX_FILE_MB = 9;
 const firebaseConfig = {
   apiKey: "AIzaSyDMmB0tW-JGizWSOdlFJJd68p6sksrlS_8",
@@ -311,7 +313,7 @@ const firebaseConfig = {
   appId: "1:577427329404:web:e3ac004474ff1c9d5454f9"
 };
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth(), db = firebase.database();
+const auth = AUTH_MODE === 'firebase' ? firebase.auth() : null, db = firebase.database();
 
 /* ============================ YORDAMCHILAR ============================ */
 const $ = id => document.getElementById(id);
@@ -358,23 +360,32 @@ function confirmBox({ title, text, ok = 'Tasdiqlash', danger = false, input = nu
 }
 async function tgStatus(id) {   // talabaga Telegram orqali xabar (bot ulangan bo'lsa)
   try {
-    const tok = await auth.currentUser.getIdToken();
-    await fetch('/api/notify', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ purchaseId: id, event: 'status' }) });
+    const headers = { 'Content-Type': 'application/json' };
+    if (AUTH_MODE === 'firebase') headers.Authorization = 'Bearer ' + await auth.currentUser.getIdToken(); else headers['x-admin-pin'] = ADMIN_PIN;
+    await fetch('/api/notify', { method: 'POST', headers, body: JSON.stringify({ purchaseId: id, event: 'status' }) });
   } catch (e) { /* server sozlanmagan bo'lishi mumkin: jim o'tamiz */ }
 }
 const busy = (btn, on, txt) => { if (!btn) return; if (on) { btn.dataset.t = btn.innerHTML; btn.disabled = true; btn.innerHTML = `<span class="spin"></span> ${txt || ''}`; } else { btn.disabled = false; btn.innerHTML = btn.dataset.t || btn.innerHTML; } };
 
 /* ============================ KIRISH ============================ */
 let fails = Number(ls.get('adm_fails', 0)), lockUntil = Number(ls.get('adm_lock', 0));
+function showApp() { $('login').classList.add('hidden'); $('app').classList.remove('hidden'); startApp(); }
+function showLogin() { stopApp(); $('app').classList.add('hidden'); $('login').classList.remove('hidden'); }
 async function doLogin(e) {
   e.preventDefault();
-  const now = Date.now();
+  const now = Date.now(), pin = $('pin').value.trim();
   if (lockUntil > now) { $('loginErr').textContent = `Ko'p urinish. ${Math.ceil((lockUntil - now) / 1000)} soniyadan so'ng qayta urinib ko'ring.`; return; }
-  const btn = $('loginBtn'); busy(btn, true, 'Tekshirilmoqda');
   $('loginErr').textContent = '';
+  if (AUTH_MODE === 'pin') {
+    if (pin === ADMIN_PIN) { fails = 0; ls.set('adm_fails', 0); ls.set('adm_ok', '1'); $('pin').value = ''; showApp(); return; }
+    fails++; ls.set('adm_fails', fails);
+    if (fails >= 5) { lockUntil = Date.now() + 60000; ls.set('adm_lock', lockUntil); fails = 0; ls.set('adm_fails', 0); }
+    $('loginErr').textContent = "Kod noto'g'ri."; $('pin').value = ''; return;
+  }
+  const btn = $('loginBtn'); busy(btn, true, 'Tekshirilmoqda');
   try {
     await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-    await auth.signInWithEmailAndPassword(ADMIN_EMAIL, $('pin').value.trim());
+    await auth.signInWithEmailAndPassword(ADMIN_EMAIL, pin);
     fails = 0; ls.set('adm_fails', 0);
   } catch (err) {
     fails++; ls.set('adm_fails', fails);
@@ -389,11 +400,7 @@ async function doLogin(e) {
   }
   busy(btn, false);
 }
-function logout() { auth.signOut(); }
-auth.onAuthStateChanged(u => {
-  if (u && u.email === ADMIN_EMAIL) { $('login').classList.add('hidden'); $('app').classList.remove('hidden'); startApp(); }
-  else { if (u) auth.signOut(); stopApp(); $('app').classList.add('hidden'); $('login').classList.remove('hidden'); }
-});
+function logout() { ls.set('adm_ok', ''); if (AUTH_MODE === 'firebase') auth.signOut(); else showLogin(); }
 
 /* ============================ HOLAT ============================ */
 const S = { projects: {}, purchases: {}, orders: {}, settings: {}, stats: {}, cards: {} };
@@ -662,6 +669,9 @@ function exportCsv() {
   const csv = '﻿' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'toplovlar-' + dkey(Date.now()) + '.csv'; a.click();
 }
+/* ---- Ishga tushirish (barcha o'zgaruvchilar e'lon qilingandan keyin) ---- */
+if (AUTH_MODE === 'pin') { if (ls.get('adm_ok', '') === '1') showApp(); else showLogin(); }
+else auth.onAuthStateChanged(u => { if (u && u.email === ADMIN_EMAIL) showApp(); else { if (u) auth.signOut(); showLogin(); } });
 window.addEventListener('hashchange', () => started && go(location.hash.slice(1)));
 </script>
 </body>
