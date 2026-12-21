@@ -36,7 +36,6 @@ button{cursor:pointer;border:0;background:none}
 .logo{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#4f46e5,#8b5cf6);display:grid;place-items:center;color:#fff;font-size:24px;margin:0 auto 16px;box-shadow:0 10px 24px rgba(99,102,241,.35)}
 .login-card h1{font-size:20px;margin-bottom:4px}
 .login-card p{color:var(--muted);font-size:13px;margin-bottom:22px}
-.pin-wrap{position:relative}
 .pin-wrap input{text-align:center;letter-spacing:.35em;font-size:18px}
 .err{color:var(--bad);font-size:12.5px;min-height:18px;margin-top:10px}
 .inp{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:11px 13px;outline:none;transition:border-color .15s}
@@ -48,122 +47,54 @@ label.lbl{display:block;font-size:12px;color:var(--muted);margin:0 0 6px;font-we
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn-primary{background:var(--accent);color:#fff}
 [data-theme="dark"] .btn-primary{color:#0b0f1a}
-.btn-primary:hover{filter:brightness(1.08)}
 .btn-ghost{background:var(--surface2);border:1px solid var(--border)}
-.btn-ghost:hover{border-color:var(--accent)}
 .btn-ok{background:var(--ok);color:#fff}
 [data-theme="dark"] .btn-ok{color:#06281d}
-.btn-bad{background:var(--bad-soft);color:var(--bad);border:1px solid transparent}
-.btn-bad:hover{border-color:var(--bad)}
+.btn-bad{background:var(--bad-soft);color:var(--bad)}
 .btn-sm{padding:7px 11px;min-height:34px;font-size:12px;border-radius:10px}
 .btn-block{width:100%}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
 .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:8px;font-weight:700}
-.grid{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(2,1fr)}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g-kpi{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g-kpi{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
-.b-ok{background:var(--ok-soft);color:var(--ok)}
-.b-warn{background:var(--warn-soft);color:var(--warn)}
-.b-bad{background:var(--bad-soft);color:var(--bad)}
-.b-acc{background:var(--accent-soft);color:var(--accent)}
-.b-mut{background:var(--surface2);color:var(--muted)}
-.muted{color:var(--muted)}
-.row{display:flex;align-items:center;gap:10px}
-.between{justify-content:space-between}
-.wrap{flex-wrap:wrap}
-.grow{flex:1;min-width:0}
-.trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.empty{text-align:center;padding:34px 12px;color:var(--muted)}
-.empty i{font-size:28px;display:block;margin-bottom:10px;opacity:.6}
+.b-ok{background:var(--ok-soft);color:var(--ok)}.b-warn{background:var(--warn-soft);color:var(--warn)}.b-bad{background:var(--bad-soft);color:var(--bad)}.b-acc{background:var(--accent-soft);color:var(--accent)}.b-mut{background:var(--surface2);color:var(--muted)}
+.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{text-align:center;padding:34px 12px;color:var(--muted)}.empty i{font-size:28px;display:block;margin-bottom:10px;opacity:.6}
 #app{display:flex;min-height:100vh}
 aside{width:248px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 20px}
-.brand .logo{width:40px;height:40px;font-size:18px;border-radius:13px;margin:0}
-.brand b{display:block;font-size:15px;line-height:1.2}
-.brand span{font-size:11px;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 20px}.brand .logo{width:40px;height:40px;font-size:18px;border-radius:13px;margin:0}
+.brand b{display:block;font-size:15px}.brand span{font-size:11px;color:var(--muted)}
 nav.side{display:flex;flex-direction:column;gap:4px;flex:1}
-.nav-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--muted);font-weight:600;font-size:13.5px;text-align:left;width:100%;position:relative}
-.nav-item i{width:18px;text-align:center}
-.nav-item:hover{background:var(--surface2);color:var(--text)}
-.nav-item.on{background:var(--accent-soft);color:var(--accent)}
+.nav-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--muted);font-weight:600;font-size:13.5px;text-align:left;width:100%}
+.nav-item i{width:18px;text-align:center}.nav-item:hover{background:var(--surface2);color:var(--text)}.nav-item.on{background:var(--accent-soft);color:var(--accent)}
 .nav-count{margin-left:auto;background:var(--bad);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;font-weight:700}
 .side-foot{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--border)}
 main{flex:1;min-width:0;padding:26px clamp(14px,3vw,36px) 40px;max-width:1180px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-.top h1{font-size:22px;letter-spacing:-.01em}
-.top .sub{color:var(--muted);font-size:13px}
-.view{display:none}.view.on{display:block;animation:fade .2s ease}
-@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.top h1{font-size:22px}.top .sub{color:var(--muted);font-size:13px}
+.view{display:none}.view.on{display:block}
 .bottom-nav{display:none}
-.kpi{padding:16px 18px}
-.kpi .k-l{font-size:12px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:7px}
-.kpi .k-v{font-size:clamp(19px,5vw,24px);font-weight:800;letter-spacing:-.02em;margin-top:6px}
-.kpi .k-s{font-size:12px;color:var(--muted);margin-top:2px}
-.kpi.hl{background:linear-gradient(135deg,rgba(79,70,229,.16),rgba(139,92,246,.1));border-color:rgba(129,140,248,.35)}
-.chart{width:100%;height:190px}
-.bar-row{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;margin:9px 0;font-size:13px}
-.bar-track{height:9px;border-radius:99px;background:var(--surface2);overflow:hidden}
-.bar-fill{height:100%;border-radius:99px;background:var(--accent)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:12.5px;white-space:nowrap;color:var(--muted)}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-[data-theme="dark"] .chip.on{color:#0b0f1a}
-.chip small{opacity:.8;margin-left:4px}
-.toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
-.toolbar .inp{max-width:320px}
+.kpi{padding:16px 18px}.kpi .k-l{font-size:12px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:7px}.kpi .k-v{font-size:22px;font-weight:800;margin-top:6px}.kpi .k-s{font-size:12px;color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:12.5px;white-space:nowrap;color:var(--muted)}.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center}.toolbar .inp{max-width:320px}
 .item{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.item.pending{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn-soft)}
-.item-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.item-title{font-weight:700;font-size:14.5px}
-.kv{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted)}
-.kv b{color:var(--text);font-weight:600}
+.item.pending{border-color:var(--warn)}.item-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.item-title{font-weight:700;font-size:14.5px}
+.cover-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:11px;border:1px solid var(--border);background:var(--surface2)}
+.kv{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted)}.kv b{color:var(--text)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-.alert{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;padding:9px 12px;border-radius:11px}
-.alert.w{background:var(--warn-soft);color:var(--warn)}
-.alert.b{background:var(--bad-soft);color:var(--bad)}
-.list{display:grid;gap:12px}
-.pgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--border)}
-td{padding:12px;border-bottom:1px solid var(--border);vertical-align:middle}
-tr:last-child td{border-bottom:0}
+.list{display:grid;gap:12px}.pgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
 .tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
-.overlay{position:fixed;inset:0;background:rgba(5,8,16,.62);backdrop-filter:blur(6px);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .15s ease}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font-size:11.5px;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--border)}td{padding:12px;border-bottom:1px solid var(--border)}
+.overlay{position:fixed;inset:0;background:rgba(5,8,16,.62);backdrop-filter:blur(6px);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
 .modal{background:var(--surface);border:1px solid var(--border);border-radius:22px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;padding:22px;box-shadow:var(--shadow)}
-.modal h3{font-size:17px;margin-bottom:4px}
-.modal .m-sub{color:var(--muted);font-size:13px;margin-bottom:16px}
-.modal .m-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
-.field{margin-bottom:13px}
-.zip-box{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:8px;max-height:140px;overflow-y:auto;font-size:12px}
+.modal h3{font-size:17px;margin-bottom:4px}.modal .m-sub{color:var(--muted);font-size:13px;margin-bottom:16px}.modal .m-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.field{margin-bottom:13px}.zip-box{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:8px;max-height:150px;overflow-y:auto;font-size:12px}
 #toasts{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;flex-direction:column;gap:8px;width:min(92vw,360px)}
-.toast{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:11px 14px;font-size:13px;box-shadow:var(--shadow);animation:fade .2s ease}
-.toast.ok{border-left-color:var(--ok)}.toast.err{border-left-color:var(--bad)}.toast.warn{border-left-color:var(--warn)}
-.drop{border:2px dashed var(--border);border-radius:16px;padding:18px;text-align:center;cursor:pointer;position:relative;background:var(--surface2);transition:.15s}
-.drop.over,.drop:hover{border-color:var(--accent);background:var(--accent-soft)}
-.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.switch{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:13px}
-.switch input{width:18px;height:18px;accent-color:var(--accent)}
-.receipt-img{width:100%;max-height:70vh;object-fit:contain;border-radius:14px;border:1px solid var(--border);background:var(--surface2)}
-.spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:sp .7s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-@media(max-width:860px){
-  aside{display:none}
-  #app{display:block}
-  main{padding:16px 14px 96px}
-  .top h1{font-size:19px}
-  .g3{grid-template-columns:1fr}
-  .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--border);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-  .bn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:12px;color:var(--muted);font-size:10.5px;font-weight:600;position:relative}
-  .bn i{font-size:17px}
-  .bn.on{color:var(--accent);background:var(--accent-soft)}
-  .bn .nav-count{position:absolute;top:2px;right:18%;margin:0;font-size:10px;padding:0 5px}
-  .bar-row{grid-template-columns:84px 1fr auto}
-  #toasts{bottom:84px;right:12px;left:12px;width:auto}
-  .toolbar .inp{max-width:none}
-}
+.toast{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:11px 14px;font-size:13px;box-shadow:var(--shadow)}.toast.ok{border-left-color:var(--ok)}.toast.err{border-left-color:var(--bad)}.toast.warn{border-left-color:var(--warn)}
+.drop{border:2px dashed var(--border);border-radius:16px;padding:18px;text-align:center;cursor:pointer;position:relative;background:var(--surface2)}.drop.over,.drop:hover{border-color:var(--accent)}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.switch{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:13px}.switch input{width:18px;height:18px;accent-color:var(--accent)}
+.receipt-img{width:100%;max-height:70vh;object-fit:contain;border-radius:14px;border:1px solid var(--border)}
+.spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:860px){aside{display:none}#app{display:block}main{padding:16px 14px 96px}.bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--border);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}.bn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:12px;color:var(--muted);font-size:10.5px;font-weight:600}.bn.on{color:var(--accent);background:var(--accent-soft)}}
 @media(max-width:520px){.g2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -172,12 +103,10 @@ tr:last-child td{border-bottom:0}
   <form class="login-card" onsubmit="doLogin(event)" autocomplete="off">
     <div class="logo"><i class="fa-solid fa-shield-halved"></i></div>
     <h1>Admin panel</h1>
-    <p>EduProjects boshqaruv tizimi. Davom etish uchun admin kodini kiriting.</p>
-    <div class="pin-wrap">
-      <input class="inp mono" id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••••••" aria-label="Admin kodi" required>
-    </div>
+    <p>EduProjects boshqaruv tizimi. Admin kodini kiriting.</p>
+    <div class="pin-wrap"><input class="inp mono" id="pin" type="password" inputmode="numeric" placeholder="••••••••••" required></div>
     <button class="btn btn-primary btn-block" style="margin-top:14px" id="loginBtn" type="submit">Kirish</button>
-    <div class="err" id="loginErr" role="alert"></div>
+    <div class="err" id="loginErr"></div>
   </form>
 </section>
 <div id="app" class="hidden">
@@ -185,7 +114,7 @@ tr:last-child td{border-bottom:0}
     <div class="brand"><div class="logo"><i class="fa-solid fa-graduation-cap"></i></div><div><b>EduProjects</b><span>Admin boshqaruvi</span></div></div>
     <nav class="side" id="sideNav"></nav>
     <div class="side-foot">
-      <button class="btn btn-ghost btn-sm" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i> Mavzuni almashtirish</button>
+      <button class="btn btn-ghost btn-sm" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i> Mavzu</button>
       <button class="btn btn-bad btn-sm" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Chiqish</button>
     </div>
   </aside>
@@ -193,73 +122,60 @@ tr:last-child td{border-bottom:0}
     <div class="top">
       <div><h1 id="pageTitle">Boshqaruv</h1><div class="sub" id="pageSub"></div></div>
       <div class="row">
-        <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" aria-label="Mavzu" style="display:none" id="themeMini"><i class="fa-solid fa-circle-half-stroke"></i></button>
-        <button class="btn btn-ghost btn-sm" onclick="logout()" id="logoutMini" style="display:none" aria-label="Chiqish"><i class="fa-solid fa-right-from-bracket"></i></button>
+        <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" id="themeMini" style="display:none"><i class="fa-solid fa-circle-half-stroke"></i></button>
+        <button class="btn btn-ghost btn-sm" onclick="logout()" id="logoutMini" style="display:none"><i class="fa-solid fa-right-from-bracket"></i></button>
       </div>
     </div>
     <section class="view" id="v-dash">
       <div class="grid g-kpi" id="kpis"></div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:14px">
-        <div class="card" style="grid-column:1/-1"><h2><i class="fa-solid fa-chart-column"></i> Oxirgi 14 kun daromadi</h2><div id="chart"></div></div>
-        <div class="card"><h2><i class="fa-solid fa-trophy"></i> Eng ko'p sotilgan</h2><div id="topProjects"></div></div>
-        <div class="card"><h2><i class="fa-solid fa-robot"></i> AI foydalanish (7 kun)</h2><div id="aiUsage"></div></div>
-        <div class="card" style="grid-column:1/-1"><h2><i class="fa-solid fa-hourglass-half"></i> Tasdiq kutayotganlar</h2><div id="dashPending" class="list"></div></div>
-      </div>
+      <div class="card" style="margin-top:14px"><h2><i class="fa-solid fa-hourglass-half"></i> Tasdiq kutayotganlar</h2><div id="dashPending" class="list"></div></div>
     </section>
     <section class="view" id="v-pay">
-      <div class="toolbar"><input class="inp" id="paySearch" placeholder="Ism, kontakt yoki loyiha bo'yicha qidirish" oninput="renderPay()" aria-label="Qidirish"></div>
+      <div class="toolbar"><input class="inp" id="paySearch" placeholder="Ism, kontakt yoki loyiha..." oninput="renderPay()"></div>
       <div class="chips" id="payChips" style="margin-bottom:14px"></div>
       <div class="list" id="payList"></div>
     </section>
     <section class="view" id="v-proj">
       <div class="toolbar between" style="justify-content:space-between">
-        <input class="inp" id="projSearch" placeholder="Loyiha nomi bo'yicha qidirish" oninput="renderProj()" aria-label="Qidirish">
-        <button class="btn btn-primary" onclick="openProjectForm()"><i class="fa-solid fa-plus"></i> Yangi loyiha</button>
+        <input class="inp" id="projSearch" placeholder="Loyiha nomi..." oninput="renderProj()">
+        <button class="btn btn-primary" onclick="openProjectForm()"><i class="fa-solid fa-plus"></i> Yangi loyiha / ZIP</button>
       </div>
       <div class="pgrid" id="projList"></div>
     </section>
     <section class="view" id="v-users">
-      <div class="card" style="margin-bottom:14px">
-        <h2><i class="fa-solid fa-crown"></i> Qurilma kodi bo'yicha PRO berish</h2>
-        <div class="row wrap">
-          <input class="inp grow mono" id="grantCode" placeholder="Qurilma kodi (dev_xxxxxxxxx)" style="min-width:200px">
-          <input class="inp grow" id="grantName" placeholder="Ism (ixtiyoriy)" style="min-width:160px">
-          <button class="btn btn-primary" onclick="grantByCode()"><i class="fa-solid fa-gift"></i> 30 kun PRO</button>
-        </div>
-      </div>
-      <div class="toolbar"><input class="inp" id="userSearch" placeholder="Ism yoki kontakt bo'yicha qidirish" oninput="renderUsers()" aria-label="Qidirish"></div>
+      <div class="toolbar"><input class="inp" id="userSearch" placeholder="Ism yoki kontakt..." oninput="renderUsers()"></div>
       <div id="usersBox"></div>
-      <div class="card" style="margin-top:14px"><h2><i class="fa-solid fa-list-check"></i> Talabalar zakazlari</h2><div id="ordersList" class="list"></div></div>
     </section>
     <section class="view" id="v-set">
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
         <form class="card" onsubmit="saveSettings(event)">
           <h2><i class="fa-solid fa-sliders"></i> Umumiy sozlamalar</h2>
-          <div class="field"><label class="lbl" for="sFree">Kunlik bepul AI so'rovlar soni</label><input class="inp" id="sFree" type="number" min="0" max="100"></div>
-          <div class="field"><label class="lbl" for="sPrice">AI PRO obuna narxi (UZS / 30 kun)</label><input class="inp" id="sPrice" type="number" min="0" step="1000"></div>
-          <div class="field"><label class="lbl" for="sModel">Gemini modeli</label><input class="inp mono" id="sModel" placeholder="gemini-3.8-flash"></div>
-          <div class="field"><label class="lbl" for="sBot">Telegram bot username (@ belgisiz)</label><input class="inp mono" id="sBot" placeholder="eduprojects_bot"></div>
-          <div class="field"><label class="lbl" for="sAnn">E'lon (saytning tepasida ko'rinadi)</label><textarea class="inp" id="sAnn" placeholder="Masalan: Imtihon haftasida PRO 20% arzon!"></textarea></div>
-          <label class="switch field"><input type="checkbox" id="sMaint"> Texnik ishlar rejimi (to'lov va AI vaqtincha yopiladi)</label>
-          <button class="btn btn-primary btn-block" id="setBtn" type="submit"><i class="fa-solid fa-floppy-disk"></i> Saqlash</button>
+          <div class="field"><label class="lbl">Kunlik bepul AI so'rovlar</label><input class="inp" id="sFree" type="number" min="0" max="100"></div>
+          <div class="field"><label class="lbl">AI PRO narxi (UZS / 30 kun)</label><input class="inp" id="sPrice" type="number" min="0" step="1000"></div>
+          <div class="field"><label class="lbl">Gemini modeli</label><input class="inp mono" id="sModel" placeholder="gemini-3.8-flash"></div>
+          <div class="field"><label class="lbl">Telegram bot username</label><input class="inp mono" id="sBot" placeholder="eduprojects_bot"></div>
+          <div class="field"><label class="lbl">E'lon</label><textarea class="inp" id="sAnn"></textarea></div>
+          <label class="switch field"><input type="checkbox" id="sMaint"> Texnik ishlar rejimi</label>
+          <button class="btn btn-primary btn-block" id="setBtn" type="submit">Saqlash</button>
         </form>
         <div class="card">
           <h2><i class="fa-solid fa-credit-card"></i> To'lov kartalari</h2>
           <div id="cardsList" class="list" style="margin-bottom:14px"></div>
           <form onsubmit="saveCard(event)">
-            <div class="field"><input class="inp mono" id="cNumber" inputmode="numeric" maxlength="19" placeholder="8600 0000 0000 0000" required oninput="fmtCard(this)" aria-label="Karta raqami"></div>
+            <div class="field"><input class="inp mono" id="cNumber" maxlength="19" placeholder="8600 0000 0000 0000" required oninput="fmtCard(this)"></div>
             <div class="grid g2">
-              <div class="field"><input class="inp" id="cHolder" placeholder="Karta egasi" required aria-label="Karta egasi"></div>
-              <div class="field"><select class="inp" id="cBank" aria-label="Bank"><option>Uzcard</option><option>Humo</option><option>Visa</option><option>Mastercard</option></select></div>
+              <div class="field"><input class="inp" id="cHolder" placeholder="Karta egasi" required></div>
+              <div class="field"><select class="inp" id="cBank"><option>Uzcard</option><option>Humo</option><option>Visa</option><option>Mastercard</option></select></div>
             </div>
-            <button class="btn btn-ok btn-block" type="submit"><i class="fa-solid fa-plus"></i> Karta qo'shish</button>
+            <button class="btn btn-ok btn-block" type="submit">Karta qo'shish</button>
           </form>
         </div>
         <div class="card">
-          <h2><i class="fa-solid fa-file-export"></i> Ma'lumotlar</h2>
-          <p class="muted" style="margin-bottom:12px;font-size:13px">Barcha to'lovlarni Excel'da ochiladigan CSV fayl sifatida yuklab oling.</p>
-          <button class="btn btn-ghost" onclick="exportCsv()"><i class="fa-solid fa-download"></i> To'lovlar (CSV)</button>
-          <div class="alert w" style="margin-top:16px"><i class="fa-solid fa-triangle-exclamation"></i><span>Eski <b class="mono">settings/gemini_api_key</b> yozuvi bazada qolgan bo'lsa, Firebase konsolida o'chiring. Kalit endi faqat serverda (Vercel) saqlanadi.</span></div>
+          <h2><i class="fa-solid fa-file-export"></i> Zaxira va Eksport</h2>
+          <div class="actions">
+            <button class="btn btn-ghost" onclick="exportCsv()"><i class="fa-solid fa-file-csv"></i> To'lovlar (CSV)</button>
+            <button class="btn btn-ghost" onclick="exportProjectsJson()"><i class="fa-solid fa-file-code"></i> Loyihalar (JSON)</button>
+          </div>
         </div>
       </div>
     </section>
@@ -270,7 +186,6 @@ tr:last-child td{border-bottom:0}
 <script>
 const AUTH_MODE = 'pin';
 const ADMIN_PIN = '2007080411';
-const ADMIN_EMAIL = 'admin@eduprojects.uz';
 const MAX_FILE_MB = 9;
 const firebaseConfig = {
   apiKey: "AIzaSyCS3JKwiWSqm8sG4fxokjtUymBXU89cDgw",
@@ -283,89 +198,85 @@ const firebaseConfig = {
   measurementId: "G-TB36HDPDP"
 };
 firebase.initializeApp(firebaseConfig);
-const auth = AUTH_MODE === 'firebase' ? firebase.auth() : null, db = firebase.database();
+const db = firebase.database();
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = n => Number(n || 0).toLocaleString('ru-RU');
 const DAY = 864e5;
 const dkey = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-const MON = ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'], WD = ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'];
-const p2 = n => String(n).padStart(2, '0');
-const dmy = t => { const d = new Date(t); return p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear(); };
-const when = t => { if (!t) return '—'; const d = new Date(t); return d.getDate() + '-' + MON[d.getMonth()] + ', ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); };
+const dmy = t => { const d = new Date(t); return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear(); };
 const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 function toast(msg, type = '') {
   const el = document.createElement('div'); el.className = 'toast ' + type; el.textContent = msg;
   $('toasts').appendChild(el); setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3600);
 }
-function applyTheme(t) { document.documentElement.dataset.theme = t; document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0b0f1a' : '#f4f6fb'; }
+function applyTheme(t) { document.documentElement.dataset.theme = t; }
 function toggleTheme() { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(t); ls.set('adm_theme', t); }
-applyTheme(ls.get('adm_theme', matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+applyTheme(ls.get('adm_theme', 'dark'));
+
+/* ===== AVTOMATIK MUQOVA / SKRINSHOT GENERATORI ===== */
+function autoCoverDataUrl({ title, category = 'Loyiha', price = 0, description = '' }) {
+  const c = document.createElement('canvas'); c.width = 960; c.height = 540;
+  const ctx = c.getContext('2d');
+  let hash = 0; const seed = (title || '') + category;
+  for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  const palettes = [
+    ['#0f172a', '#312e81', '#818cf8'],
+    ['#0b132b', '#1d4ed8', '#38bdf8'],
+    ['#111827', '#065f46', '#34d399'],
+    ['#18181b', '#7c2d12', '#fb923c']
+  ];
+  const [bg1, bg2, acc] = palettes[hash % palettes.length];
+  const grad = ctx.createLinearGradient(0, 0, c.width, c.height);
+  grad.addColorStop(0, bg1); grad.addColorStop(1, bg2);
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, c.width, c.height);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.06)';
+  ctx.beginPath(); ctx.roundRect(44, 44, c.width - 88, c.height - 88, 28); ctx.fill();
+
+  ctx.fillStyle = acc; ctx.font = '700 22px system-ui, sans-serif';
+  ctx.fillText('EDUPROJECTS · ' + String(category).toUpperCase(), 88, 114);
+
+  ctx.fillStyle = '#f8fafc'; ctx.font = '800 42px system-ui, sans-serif';
+  const words = String(title || 'Akademik loyiha').split(/\s+/);
+  let line = '', y = 190, lines = 0;
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > 780 && line) {
+      ctx.fillText(line, 88, y); line = w; y += 54; lines++;
+      if (lines === 3) break;
+    } else line = test;
+  }
+  if (lines < 3 && line) ctx.fillText(line, 88, y);
+
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '400 22px system-ui, sans-serif';
+  ctx.fillText(String(description || 'Tayyor akademik material va hujjat').slice(0, 82), 88, 392);
+
+  ctx.fillStyle = acc; ctx.beginPath(); ctx.roundRect(88, 428, 260, 50, 14); ctx.fill();
+  ctx.fillStyle = '#090d16'; ctx.font = '800 23px system-ui, sans-serif';
+  ctx.fillText(`${fmt(price)} UZS`, 110, 461);
+  return c.toDataURL('image/jpeg', 0.72);
+}
+
 function modal(html, { onClose } = {}) {
   const ov = document.createElement('div'); ov.className = 'overlay';
-  ov.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}</div>`;
-  const close = v => { ov.remove(); document.removeEventListener('keydown', esc_); onClose && onClose(v); };
-  const esc_ = e => { if (e.key === 'Escape') close(); };
+  ov.innerHTML = `<div class="modal">${html}</div>`;
+  const close = v => { ov.remove(); onClose && onClose(v); };
   ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
-  document.addEventListener('keydown', esc_);
   document.body.appendChild(ov);
-  const f = ov.querySelector('input:not([type=file]),textarea,select'); if (f) setTimeout(() => f.focus(), 30);
   return { el: ov.firstChild, close };
 }
-function confirmBox({ title, text, ok = 'Tasdiqlash', danger = false, input = null }) {
-  return new Promise(res => {
-    const m = modal(`<h3>${esc(title)}</h3><div class="m-sub">${esc(text || '')}</div>
-      ${input ? `<div class="field"><label class="lbl">${esc(input.label)}</label><textarea class="inp" id="cbInput" placeholder="${esc(input.placeholder || '')}">${esc(input.value || '')}</textarea></div>` : ''}
-      <div class="m-foot"><button class="btn btn-ghost" data-r="0">Bekor qilish</button><button class="btn ${danger ? 'btn-bad' : 'btn-primary'}" data-r="1" style="${danger ? 'border-color:var(--bad)' : ''}">${esc(ok)}</button></div>`,
-      { onClose: () => res(null) });
-    m.el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
-      const v = b.dataset.r === '1' ? (input ? (m.el.querySelector('#cbInput').value.trim() || '') : true) : null;
-      res(v === '' && input ? '' : v); m.close();
-    });
-  });
-}
-async function tgStatus(id) {
-  try {
-    const headers = { 'Content-Type': 'application/json' };
-    if (AUTH_MODE === 'firebase') headers.Authorization = 'Bearer ' + await auth.currentUser.getIdToken(); else headers['x-admin-pin'] = ADMIN_PIN;
-    await fetch('/api/notify', { method: 'POST', headers, body: JSON.stringify({ purchaseId: id, event: 'status' }) });
-  } catch (e) {}
-}
 const busy = (btn, on, txt) => { if (!btn) return; if (on) { btn.dataset.t = btn.innerHTML; btn.disabled = true; btn.innerHTML = `<span class="spin"></span> ${txt || ''}`; } else { btn.disabled = false; btn.innerHTML = btn.dataset.t || btn.innerHTML; } };
-let fails = Number(ls.get('adm_fails', 0)), lockUntil = Number(ls.get('adm_lock', 0));
 function showApp() { $('login').classList.add('hidden'); $('app').classList.remove('hidden'); startApp(); }
 function showLogin() { stopApp(); $('app').classList.add('hidden'); $('login').classList.remove('hidden'); }
-async function doLogin(e) {
+function doLogin(e) {
   e.preventDefault();
-  const now = Date.now(), pin = $('pin').value.trim();
-  if (lockUntil > now) { $('loginErr').textContent = `Ko'p urinish. ${Math.ceil((lockUntil - now) / 1000)} soniyadan so'ng qayta urinib ko'ring.`; return; }
-  $('loginErr').textContent = '';
-  if (AUTH_MODE === 'pin') {
-    if (pin === ADMIN_PIN) { fails = 0; ls.set('adm_fails', 0); ls.set('adm_ok', '1'); $('pin').value = ''; showApp(); return; }
-    fails++; ls.set('adm_fails', fails);
-    if (fails >= 5) { lockUntil = Date.now() + 60000; ls.set('adm_lock', lockUntil); fails = 0; ls.set('adm_fails', 0); }
-    $('loginErr').textContent = "Kod noto'g'ri."; $('pin').value = ''; return;
-  }
-  const btn = $('loginBtn'); busy(btn, true, 'Tekshirilmoqda');
-  try {
-    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-    await auth.signInWithEmailAndPassword(ADMIN_EMAIL, pin);
-    fails = 0; ls.set('adm_fails', 0);
-  } catch (err) {
-    fails++; ls.set('adm_fails', fails);
-    if (fails >= 5) { lockUntil = Date.now() + 60000; ls.set('adm_lock', lockUntil); fails = 0; ls.set('adm_fails', 0); }
-    const code = err.code || '';
-    $('loginErr').textContent = ['auth/wrong-password', 'auth/invalid-credential', 'auth/invalid-login-credentials'].includes(code) ? "Kod noto'g'ri."
-      : code === 'auth/user-not-found' ? "Admin foydalanuvchi Firebase'da yaratilmagan."
-      : code === 'auth/too-many-requests' ? "Juda ko'p urinish. Birozdan so'ng qayta urining."
-      : code === 'auth/network-request-failed' ? 'Internet aloqasini tekshiring.'
-      : code === 'auth/operation-not-allowed' ? "Firebase'da Email/Parol kirish yoqilmagan." : 'Xatolik: ' + (err.message || code);
-    $('pin').value = '';
-  }
-  busy(btn, false);
+  if ($('pin').value.trim() === ADMIN_PIN) { ls.set('adm_ok', '1'); showApp(); }
+  else $('loginErr').textContent = "Kod noto'g'ri.";
 }
-function logout() { ls.set('adm_ok', ''); if (AUTH_MODE === 'firebase') auth.signOut(); else showLogin(); }
-const S = { projects: {}, purchases: {}, orders: {}, settings: {}, stats: {}, cards: {} };
+function logout() { ls.set('adm_ok', ''); showLogin(); }
+
+const S = { projects: {}, purchases: {}, settings: {}, cards: {} };
 let refs = [], started = false, tab = 'dash', payFilter = 'pending';
 const NAV = [
   { id: 'dash', t: 'Boshqaruv', i: 'gauge-high' },
@@ -374,362 +285,199 @@ const NAV = [
   { id: 'users', t: 'Foydalanuvchilar', i: 'users' },
   { id: 'set', t: 'Sozlamalar', i: 'gear' }
 ];
-function listen(path, key, query) {
-  const r = query ? query(db.ref(path)) : db.ref(path);
-  r.on('value', s => { S[key] = s.val() || {}; scheduleRender(); }, err => toast("Ruxsat yo'q: " + path + ' (Firebase rules ni tekshiring)', 'err'));
+function listen(path, key) {
+  const r = db.ref(path);
+  r.on('value', s => { S[key] = s.val() || {}; renderAll(); }, () => toast("Ruxsat yo'q: " + path, 'err'));
   refs.push(r);
 }
 function startApp() {
   if (started) return; started = true;
-  listen('projects', 'projects'); listen('purchases', 'purchases'); listen('orders', 'orders');
-  listen('ai_stats', 'stats', r => r.limitToLast(10));
-  [['free_limit'], ['ai_price'], ['gemini_model'], ['maintenance'], ['announcement'], ['bot_username']].forEach(([k]) => { const r = db.ref('settings/' + k); r.on('value', s => { S.settings[k] = s.val(); scheduleRender(); }); refs.push(r); });
-  listen('settings/cards', 'cards');
+  listen('projects', 'projects'); listen('purchases', 'purchases');
+  listen('settings', 'settings'); listen('settings/cards', 'cards');
   buildNav(); go(location.hash.slice(1) || 'dash');
 }
 function stopApp() { refs.forEach(r => r.off()); refs = []; started = false; }
-let raf = 0; function scheduleRender() { cancelAnimationFrame(raf); raf = requestAnimationFrame(renderAll); }
 function buildNav() {
-  $('sideNav').innerHTML = NAV.map(n => `<button class="nav-item" data-t="${n.id}" onclick="go('${n.id}')"><i class="fa-solid fa-${n.i}"></i>${n.t}<span class="nav-count hidden" data-c="${n.id}"></span></button>`).join('');
-  $('bottomNav').innerHTML = NAV.map(n => `<button class="bn" data-t="${n.id}" onclick="go('${n.id}')"><i class="fa-solid fa-${n.i}"></i>${n.id === 'users' ? 'Foydalanuvchi' : n.t}<span class="nav-count hidden" data-c="${n.id}"></span></button>`).join('');
-  const small = matchMedia('(max-width:860px)').matches;
-  $('logoutMini').style.display = $('themeMini').style.display = small ? '' : 'none';
+  $('sideNav').innerHTML = NAV.map(n => `<button class="nav-item" data-t="${n.id}" onclick="go('${n.id}')"><i class="fa-solid fa-${n.i}"></i>${n.t}</button>`).join('');
+  $('bottomNav').innerHTML = NAV.map(n => `<button class="bn" data-t="${n.id}" onclick="go('${n.id}')"><i class="fa-solid fa-${n.i}"></i>${n.id === 'users' ? 'Foydalanuvchi' : n.t}</button>`).join('');
 }
 function go(t) {
-  if (!NAV.some(n => n.id === t)) t = 'dash'; tab = t; location.hash = t;
-  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + t));
-  document.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  const n = NAV.find(x => x.id === t); $('pageTitle').textContent = n.t;
-  scrollTo({ top: 0 }); renderAll();
+  tab = NAV.some(n => n.id === t) ? t : 'dash'; location.hash = tab;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + tab));
+  document.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+  $('pageTitle').textContent = NAV.find(x => x.id === tab).t;
+  renderAll();
 }
 const P = () => Object.entries(S.purchases).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 const PR = () => Object.entries(S.projects).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-const stamp = p => p.approvedAt || p.createdAt || 0;
-function itemName(p) { return p.isAiPremium ? '👑 AI PRO obuna' : (S.projects[p.projectId]?.title || "O'chirilgan loyiha"); }
-function expected(p) { return p.isAiPremium ? Number(S.settings.ai_price || 25000) : Number(S.projects[p.projectId]?.price || 0); }
-function activePro(devId) { const now = Date.now(); return P().filter(p => p.deviceId === devId && p.isAiPremium && p.status === 'approved' && (!p.expiresAt || p.expiresAt > now)).reduce((m, p) => Math.max(m, p.expiresAt || 1e15), 0); }
-function stats() {
-  const all = P(), ok = all.filter(p => p.status === 'approved' && !p.manual), now = Date.now(), t0 = dkey(now), m0 = t0.slice(0, 7);
-  const sum = a => a.reduce((s, p) => s + Number(p.paidAmount || 0), 0);
-  const pend = all.filter(p => p.status === 'pending');
-  const devs = new Set(all.map(p => p.deviceId)); let pro = 0; devs.forEach(d => { if (activePro(d)) pro++; });
-  return { total: sum(ok), today: sum(ok.filter(p => dkey(stamp(p)) === t0)), month: sum(ok.filter(p => dkey(stamp(p)).startsWith(m0))), count: ok.length, pend, pendSum: sum(pend), pro, devs: devs.size };
-}
 function renderAll() {
   if (!started) return;
-  const st = stats();
-  document.querySelectorAll('[data-c="pay"]').forEach(e => { e.textContent = st.pend.length; e.classList.toggle('hidden', !st.pend.length); });
-  const subs = { dash: (d => d.getDate() + '-' + MON[d.getMonth()] + ', ' + WD[d.getDay()])(new Date()), pay: `${st.pend.length} ta to'lov tekshiruv kutmoqda`, proj: `${PR().length} ta loyiha`, users: `${st.devs} ta qurilma · ${st.pro} ta faol PRO`, set: 'Sayt va to‘lov sozlamalari' };
-  $('pageSub').textContent = subs[tab] || '';
   ({ dash: renderDash, pay: renderPay, proj: renderProj, users: renderUsers, set: renderSet })[tab]();
 }
 function renderDash() {
-  const st = stats();
-  const kpi = (l, v, s, ic, hl) => `<div class="card kpi ${hl ? 'hl' : ''}"><div class="k-l"><i class="fa-solid fa-${ic}"></i>${l}</div><div class="k-v">${v}</div><div class="k-s">${s}</div></div>`;
-  $('kpis').innerHTML = kpi('Jami daromad', fmt(st.total) + ' <small style="font-size:13px;font-weight:600">UZS</small>', `${st.count} ta tasdiqlangan to'lov`, 'wallet', 1)
-    + kpi('Bu oy', fmt(st.month) + ' UZS', 'joriy oy bo\'yicha', 'calendar')
-    + kpi('Bugun', fmt(st.today) + ' UZS', 'bugungi tushum', 'sun')
-    + kpi('Kutilmoqda', st.pend.length, fmt(st.pendSum) + ' UZS', 'hourglass-half')
-    + kpi('Faol PRO', st.pro, `${st.devs} ta qurilmadan`, 'crown');
-  const days = [...Array(14)].map((_, i) => { const d = new Date(Date.now() - (13 - i) * DAY); return { k: dkey(d), l: d.getDate(), v: 0 }; });
-  P().filter(p => p.status === 'approved' && !p.manual).forEach(p => { const d = days.find(x => x.k === dkey(stamp(p))); if (d) d.v += Number(p.paidAmount || 0); });
-  const max = Math.max(1, ...days.map(d => d.v)), W = 700, H = 190, bw = W / 14;
-  $('chart').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Kunlik daromad grafigi">
-    ${[0.25, 0.5, 0.75, 1].map(f => `<line x1="0" x2="${W}" y1="${150 - 130 * f}" y2="${150 - 130 * f}" stroke="var(--border)" stroke-dasharray="3 4"/>`).join('')}
-    ${days.map((d, i) => { const h = d.v / max * 130; return `<g><title>${d.k}: ${fmt(d.v)} UZS</title><rect x="${i * bw + 7}" y="${150 - h}" width="${bw - 14}" height="${Math.max(h, d.v ? 3 : 1.5)}" rx="5" fill="${d.v ? 'var(--accent)' : 'var(--border)'}"/><text x="${i * bw + bw / 2}" y="172" text-anchor="middle" font-size="11" fill="var(--muted)">${d.l}</text></g>`; }).join('')}</svg>`;
-  const by = {}; P().filter(p => p.status === 'approved' && !p.isAiPremium && !p.manual).forEach(p => { const o = by[p.projectId] ||= { n: 0, s: 0 }; o.n++; o.s += Number(p.paidAmount || 0); });
-  const top = Object.entries(by).sort((a, b) => b[1].n - a[1].n).slice(0, 5), mx = top[0]?.[1].n || 1;
-  $('topProjects').innerHTML = top.length ? top.map(([id, o]) => `<div class="bar-row"><span class="trunc">${esc(S.projects[id]?.title || "O'chirilgan")}</span><div class="bar-track"><div class="bar-fill" style="width:${o.n / mx * 100}%"></div></div><b>${o.n} ta</b></div>`).join('') : '<div class="empty" style="padding:14px"><i class="fa-regular fa-folder-open"></i>Hozircha sotuv yo\'q</div>';
-  const tools = {}, keys = Object.keys(S.stats).sort().slice(-7);
-  keys.forEach(k => Object.entries(S.stats[k] || {}).forEach(([t, n]) => tools[t] = (tools[t] || 0) + Number(n)));
-  const tl = Object.entries(tools).sort((a, b) => b[1] - a[1]), tm = tl[0]?.[1] || 1;
-  const NM = { chat: 'AI Agent', writer: 'Referat', summary: 'Konspekt', quiz: 'Test', plagiarism: 'Plagiat', cv: 'Rezyume', planner: 'Reja', forum: 'Forum', recommend: 'Maslahatchi' };
-  $('aiUsage').innerHTML = tl.length ? tl.map(([t, n]) => `<div class="bar-row"><span>${NM[t] || esc(t)}</span><div class="bar-track"><div class="bar-fill" style="width:${n / tm * 100}%"></div></div><b>${fmt(n)}</b></div>`).join('') : '<div class="empty" style="padding:14px"><i class="fa-solid fa-robot"></i>Ma\'lumot yo\'q</div>';
-  $('dashPending').innerHTML = st.pend.length ? st.pend.slice(0, 4).map(payCard).join('') + (st.pend.length > 4 ? `<button class="btn btn-ghost" onclick="payFilter='pending';go('pay')">Barchasini ko'rish (${st.pend.length})</button>` : '') : '<div class="empty" style="padding:14px"><i class="fa-regular fa-circle-check"></i>Hammasi ko\'rib chiqilgan 🎉</div>';
+  const all = P(), pend = all.filter(p => p.status === 'pending');
+  const okSum = all.filter(p => p.status === 'approved' && !p.manual).reduce((s, p) => s + Number(p.paidAmount || 0), 0);
+  $('kpis').innerHTML = `<div class="card kpi"><div class="k-l">Jami daromad</div><div class="k-v">${fmt(okSum)} UZS</div></div>
+    <div class="card kpi"><div class="k-l">Loyihalar</div><div class="k-v">${PR().length} ta</div></div>
+    <div class="card kpi"><div class="k-l">Kutilmoqda</div><div class="k-v">${pend.length} ta</div></div>`;
+  $('dashPending').innerHTML = pend.length ? pend.slice(0, 4).map(payCard).join('') : '<div class="empty">Hammasi ko\'rib chiqilgan 🎉</div>';
 }
-const STAT = { pending: ['b-warn', 'Kutilmoqda'], approved: ['b-ok', 'Tasdiqlangan'], revoked: ['b-bad', 'Rad etilgan'] };
 function payCard(p) {
-  const all = P(), dup = p.receiptHash && all.filter(x => x.id !== p.id && x.receiptHash === p.receiptHash).length;
-  const exp = expected(p), mism = exp && Number(p.paidAmount) !== exp;
-  const s = STAT[p.status] || ['b-mut', p.status];
   return `<div class="item ${p.status === 'pending' ? 'pending' : ''}">
-    <div class="item-head"><div class="grow"><div class="item-title">${esc(p.studentName)}</div><div class="muted" style="font-size:12.5px"><i class="fa-brands fa-telegram"></i> ${esc(p.studentContact)}</div></div><span class="badge ${s[0]}">${s[1]}</span></div>
-    <div class="kv"><span>${esc(itemName(p))}</span><span>To'langan: <b>${fmt(p.paidAmount)} UZS</b></span><span>Narx: <b>${fmt(exp)} UZS</b></span><span>${when(p.createdAt)}</span>${p.manual ? '<span class="badge b-acc">Qo\'lda berilgan</span>' : ''}</div>
-    ${dup ? '<div class="alert b"><i class="fa-solid fa-clone"></i><span>Shu chek rasmi boshqa to\'lovda ham ishlatilgan. Ehtiyot bo\'ling.</span></div>' : ''}
-    ${mism ? `<div class="alert w"><i class="fa-solid fa-triangle-exclamation"></i><span>To'langan summa narxga mos emas (${fmt(p.paidAmount)} ≠ ${fmt(exp)}).</span></div>` : ''}
-    ${p.status === 'revoked' && p.rejectReason ? `<div class="alert b"><i class="fa-solid fa-circle-info"></i><span>Sabab: ${esc(p.rejectReason)}</span></div>` : ''}
-    ${p.isAiPremium && p.status === 'approved' && p.expiresAt ? `<div class="muted" style="font-size:12.5px">PRO ${dmy(p.expiresAt)} gacha</div>` : ''}
+    <div class="item-head"><b>${esc(p.studentName)}</b><span class="badge b-warn">${esc(p.status)}</span></div>
+    <div class="kv"><span>${fmt(p.paidAmount)} UZS</span><span>${esc(p.studentContact)}</span></div>
     <div class="actions">
-      ${p.manual ? '' : `<button class="btn btn-ghost btn-sm" onclick="viewReceipt('${p.id}')"><i class="fa-regular fa-image"></i> Chek</button>`}
-      ${p.status === 'pending' ? `<button class="btn btn-ok btn-sm" onclick="approve('${p.id}',this)"><i class="fa-solid fa-check"></i> Tasdiqlash</button><button class="btn btn-bad btn-sm" onclick="reject('${p.id}')"><i class="fa-solid fa-xmark"></i> Rad etish</button>` : ''}
-      ${p.status === 'approved' ? `<button class="btn btn-bad btn-sm" onclick="reject('${p.id}',true)"><i class="fa-solid fa-ban"></i> Bekor qilish</button>` : ''}
-      ${p.status === 'revoked' ? `<button class="btn btn-ok btn-sm" onclick="approve('${p.id}',this)"><i class="fa-solid fa-rotate-left"></i> Qayta tasdiqlash</button>` : ''}
+      <button class="btn btn-ghost btn-sm" onclick="viewReceipt('${p.id}')">Chek</button>
+      ${p.status === 'pending' ? `<button class="btn btn-ok btn-sm" onclick="approve('${p.id}')">Tasdiqlash</button><button class="btn btn-bad btn-sm" onclick="reject('${p.id}')">Rad etish</button>` : ''}
     </div></div>`;
 }
 function renderPay() {
   const all = P(), q = ($('paySearch').value || '').toLowerCase();
-  const cnt = s => all.filter(p => p.status === s).length;
-  $('payChips').innerHTML = [['pending', 'Kutilmoqda'], ['approved', 'Tasdiqlangan'], ['revoked', 'Rad etilgan'], ['all', 'Hammasi']].map(([k, l]) => `<button class="chip ${payFilter === k ? 'on' : ''}" onclick="payFilter='${k}';renderPay()">${l}<small>${k === 'all' ? all.length : cnt(k)}</small></button>`).join('');
-  const items = all.filter(p => (payFilter === 'all' || p.status === payFilter) && (`${p.studentName} ${p.studentContact} ${itemName(p)}`).toLowerCase().includes(q));
-  $('payList').innerHTML = items.length ? items.map(payCard).join('') : '<div class="empty"><i class="fa-regular fa-receipt"></i>To\'lovlar topilmadi</div>';
+  $('payChips').innerHTML = ['pending', 'approved', 'revoked', 'all'].map(k => `<button class="chip ${payFilter === k ? 'on' : ''}" onclick="payFilter='${k}';renderPay()">${k}</button>`).join('');
+  $('payList').innerHTML = all.filter(p => (payFilter === 'all' || p.status === payFilter) && (`${p.studentName} ${p.studentContact}`).toLowerCase().includes(q)).map(payCard).join('') || '<div class="empty">To\'lovlar topilmadi</div>';
 }
 async function viewReceipt(id) {
-  const m = modal(`<h3>Chek rasmi</h3><div class="m-sub">Yuklanmoqda...</div><div class="empty"><span class="spin"></span></div>`);
-  try {
-    const d = (await db.ref('receipts/' + id).once('value')).val();
-    if (!d?.data) throw new Error('Chek rasmi topilmadi');
-    m.el.innerHTML = `<h3>Chek rasmi</h3><div class="m-sub">Rasmni yangi oynada ochish uchun ustiga bosing.</div><a href="${esc(d.data)}" target="_blank" rel="noopener"><img class="receipt-img" src="${esc(d.data)}" alt="Chek"></a><div class="m-foot"><button class="btn btn-ghost" id="rcClose">Yopish</button></div>`;
-    m.el.querySelector('#rcClose').onclick = m.close;
-  } catch (e) { m.el.innerHTML = `<h3>Xato</h3><div class="m-sub">${esc(e.message)}</div><div class="m-foot"><button class="btn btn-ghost" id="rcClose">Yopish</button></div>`; m.el.querySelector('#rcClose').onclick = m.close; }
+  const d = (await db.ref('receipts/' + id).once('value')).val();
+  modal(`<h3>Chek</h3>${d?.data ? `<img class="receipt-img" src="${esc(d.data)}">` : '<div class="empty">Topilmadi</div>'}`);
 }
-async function approve(id, btn) {
-  const p = S.purchases[id]; if (!p) return;
-  const exp = expected({ ...p }), warn = exp && Number(p.paidAmount) !== exp ? ` Diqqat: to'langan summa (${fmt(p.paidAmount)}) narxdan (${fmt(exp)}) farq qiladi.` : '';
-  if (!await confirmBox({ title: "To'lovni tasdiqlash", text: `${p.studentName} — ${itemName({ ...p })}.${warn}`, ok: 'Tasdiqlash' })) return;
-  const upd = { status: 'approved', approvedAt: Date.now(), rejectReason: null };
-  if (p.isAiPremium) upd.expiresAt = Math.max(Date.now(), activePro(p.deviceId) < 1e15 ? activePro(p.deviceId) : 0) + 30 * DAY;
-  try { await db.ref('purchases/' + id).update(upd); toast('Tasdiqlandi ✅', 'ok'); tgStatus(id); } catch (e) { toast('Xato: ' + e.message, 'err'); }
+async function approve(id) {
+  await db.ref('purchases/' + id).update({ status: 'approved', approvedAt: Date.now() });
+  toast('Tasdiqlandi ✅', 'ok');
 }
-async function reject(id, wasApproved) {
-  const p = S.purchases[id]; if (!p) return;
-  const reason = await confirmBox({ title: wasApproved ? 'Tasdiqlangan to\'lovni bekor qilish' : "To'lovni rad etish", text: `${p.studentName} — ${itemName({ ...p })}`, ok: wasApproved ? 'Bekor qilish' : 'Rad etish', danger: true, input: { label: 'Sabab (talabaga ko\'rinadi)', placeholder: "Masalan: Chekda summa ko'rinmayapti", value: '' } });
-  if (reason === null) return;
-  try { await db.ref('purchases/' + id).update({ status: 'revoked', rejectReason: reason || null, rejectedAt: Date.now() }); toast('Rad etildi', 'warn'); tgStatus(id); } catch (e) { toast('Xato: ' + e.message, 'err'); }
+async function reject(id) {
+  await db.ref('purchases/' + id).update({ status: 'revoked', rejectedAt: Date.now() });
+  toast('Rad etildi', 'warn');
 }
 function renderProj() {
-  const q = ($('projSearch').value || '').toLowerCase(), sales = {};
-  P().filter(p => p.status === 'approved' && p.projectId).forEach(p => sales[p.projectId] = (sales[p.projectId] || 0) + 1);
+  const q = ($('projSearch').value || '').toLowerCase();
   const items = PR().filter(p => (p.title || '').toLowerCase().includes(q));
   $('projList').innerHTML = items.length ? items.map(p => `<div class="item">
-    <div class="item-head"><div class="grow"><div class="item-title">${esc(p.title)}</div><div class="muted" style="font-size:12.5px">${esc(p.category || '')}</div></div><span class="badge ${p.hidden ? 'b-mut' : 'b-ok'}">${p.hidden ? 'Yashirin' : 'Ko\'rinadi'}</span></div>
-    <div style="font-size:20px;font-weight:800">${fmt(p.price)} <small class="muted" style="font-size:12px;font-weight:600">UZS</small></div>
-    <div class="kv"><span><i class="fa-solid fa-cart-shopping"></i> <b>${sales[p.id] || 0}</b> ta sotilgan</span><span>${p.fileName ? `<i class="fa-solid fa-paperclip"></i> ${esc(p.fileName)}${p.fileSize ? ' · ' + (p.fileSize / 1048576).toFixed(1) + ' MB' : ''}` : (p.hasFile || p.fileData || p.fileUrl ? '<i class="fa-solid fa-link"></i> Havola' : '<span style="color:var(--bad)"><i class="fa-solid fa-triangle-exclamation"></i> Fayl yo\'q</span>')}</span></div>
-    <div class="actions"><button class="btn btn-ghost btn-sm" onclick="openProjectForm('${p.id}')"><i class="fa-solid fa-pen"></i> Tahrirlash</button><button class="btn btn-ghost btn-sm" onclick="toggleHide('${p.id}')"><i class="fa-solid fa-eye${p.hidden ? '' : '-slash'}"></i> ${p.hidden ? 'Ko\'rsatish' : 'Yashirish'}</button><button class="btn btn-bad btn-sm" onclick="delProject('${p.id}')"><i class="fa-solid fa-trash"></i></button></div></div>`).join('')
-    : '<div class="empty" style="grid-column:1/-1"><i class="fa-regular fa-folder-open"></i>Loyihalar yo\'q. «Yangi loyiha» tugmasini bosing.</div>';
+    <img class="cover-thumb" src="${esc(p.coverData || autoCoverDataUrl(p))}" alt="${esc(p.title)}">
+    <div class="item-head"><div class="grow"><div class="item-title">${esc(p.title)}</div><div class="muted" style="font-size:12px">${esc(p.category || '')}</div></div><span class="badge ${p.hidden ? 'b-mut' : 'b-ok'}">${p.hidden ? 'Yashirin' : 'Faol'}</span></div>
+    <div style="font-size:18px;font-weight:800">${fmt(p.price)} UZS</div>
+    <div class="actions">
+      <button class="btn btn-ghost btn-sm" onclick="openProjectForm('${p.id}')"><i class="fa-solid fa-pen"></i></button>
+      <button class="btn btn-ghost btn-sm" onclick="toggleHide('${p.id}')"><i class="fa-solid fa-eye${p.hidden ? '' : '-slash'}"></i></button>
+      <button class="btn btn-bad btn-sm" onclick="delProject('${p.id}')"><i class="fa-solid fa-trash"></i></button>
+    </div></div>`).join('') : '<div class="empty" style="grid-column:1/-1">Loyihalar yo\'q</div>';
 }
-async function toggleHide(id) { try { await db.ref('projects/' + id + '/hidden').set(!S.projects[id].hidden); } catch (e) { toast(e.message, 'err'); } }
+async function toggleHide(id) { await db.ref('projects/' + id + '/hidden').set(!S.projects[id].hidden); }
 async function delProject(id) {
-  if (!await confirmBox({ title: "Loyihani o'chirish", text: `«${S.projects[id]?.title}» va uning fayli butunlay o'chiriladi. Bu amalni qaytarib bo'lmaydi.`, ok: "O'chirish", danger: true })) return;
-  try { await db.ref().update({ ['projects/' + id]: null, ['project_files/' + id]: null }); toast("O'chirildi", 'ok'); } catch (e) { toast('Xato: ' + e.message, 'err'); }
+  if (!confirm("Loyihani o'chirasizmi?")) return;
+  await db.ref().update({ ['projects/' + id]: null, ['project_files/' + id]: null });
+  toast("O'chirildi", 'ok');
 }
-let pickedFile = null, zipEntries = [];
-const CATS = ['Mustaqil ish', 'Kurs ishi', 'Referat', 'Taqdimot', 'Veb-sayt', 'Boshqa'];
 function titleFromFileName(name) {
   const base = name.split('/').pop().replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
   return base ? base.charAt(0).toUpperCase() + base.slice(1) : name;
 }
-function mimeFromName(name) {
-  const ext = (name.split('.').pop() || '').toLowerCase();
-  const map = {
-    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    doc: 'application/msword',
-    pdf: 'application/pdf',
-    pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-    ppt: 'application/vnd.ms-powerpoint',
-    xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    txt: 'text/plain;charset=utf-8',
-    zip: 'application/zip',
-    rar: 'application/x-rar-compressed'
-  };
-  return map[ext] || 'application/octet-stream';
-}
 function blobToDataUrl(blob) {
-  return new Promise((res, rej) => {
-    const r = new FileReader();
-    r.onload = () => res(r.result);
-    r.onerror = () => rej(new Error("Faylni o'qib bo'lmadi"));
-    r.readAsDataURL(blob);
-  });
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error("O'qib bo'lmadi")); r.readAsDataURL(blob); });
 }
+const CATS = ['Mustaqil ish', 'Kurs ishi', 'Referat', 'Taqdimot', 'Veb-sayt', 'Boshqa'];
 async function openProjectForm(id) {
-  const p = id ? S.projects[id] : {}; pickedFile = null; zipEntries = [];
-  let url = ''; if (id) { try { url = (await db.ref('project_files/' + id + '/url').once('value')).val() || p.fileUrl || ''; } catch (e) {} }
-  const m = modal(`<h3>${id ? 'Loyihani tahrirlash' : 'Yangi loyiha'}</h3><div class="m-sub">Fayl faqat to'lov tasdiqlangan talabaga ochiladi. ZIP tanlansa, ichidagi fayllar alohida mavzu bo'lib yuklanadi.</div>
+  const p = id ? S.projects[id] : {}; let pickedFile = null, zipEntries = [];
+  const m = modal(`<h3>${id ? 'Tahrirlash' : 'Yangi loyiha / ZIP'}</h3><div class="m-sub">Rasm (muqova) avtomatik yaratiladi. ZIP tanlansa ichidagi fayllar alohida qo'shiladi.</div>
     <form id="pf" autocomplete="off">
-      <div class="field"><label class="lbl">Nomi (ZIP bo'lsa ixtiyoriy — fayl nomidan olinadi)</label><input class="inp" id="pfTitle" maxlength="120" value="${esc(p.title || '')}"></div>
+      <div class="field"><label class="lbl">Nomi (ZIP uchun ixtiyoriy)</label><input class="inp" id="pfTitle" value="${esc(p.title || '')}"></div>
       <div class="grid g2"><div class="field"><label class="lbl">Turi</label><select class="inp" id="pfCat">${CATS.map(c => `<option ${c === p.category ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
-      <div class="field"><label class="lbl">Narxi (UZS)</label><input class="inp" id="pfPrice" type="number" min="0" step="1000" required value="${p.price ?? ''}"></div></div>
-      <div class="field"><label class="lbl">Tavsif</label><textarea class="inp" id="pfDesc" maxlength="600">${esc(p.description || '')}</textarea></div>
-      <div class="field"><label class="lbl">Fayl yoki ZIP (.zip, .docx, .pdf, .pptx, .rar · maks ${MAX_FILE_MB} MB)</label>
-        <div class="drop" id="pfDrop"><i class="fa-solid fa-cloud-arrow-up" style="font-size:22px;color:var(--accent)"></i><div id="pfFileTxt" style="margin-top:6px;font-weight:600;font-size:13px">${p.fileName ? 'Joriy fayl: ' + esc(p.fileName) + ' (almashtirish uchun tanlang)' : 'Tanlang, tashlang yoki Ctrl+V bosing'}</div><input type="file" id="pfFile"></div>
-        <div id="zipWrap" class="hidden">
-          <label class="switch" style="margin-top:10px"><input type="checkbox" id="pfUnpackZip" checked> ZIP ichidagi fayllarni alohida loyiha qilib chiqarish</label>
-          <div id="zipList" class="zip-box"></div>
-        </div>
+      <div class="field"><label class="lbl">Narxi (UZS)</label><input class="inp" id="pfPrice" type="number" required value="${p.price ?? 10000}"></div></div>
+      <div class="field"><label class="lbl">Tavsif</label><textarea class="inp" id="pfDesc">${esc(p.description || '')}</textarea></div>
+      <div class="field"><label class="lbl">Fayl yoki ZIP</label><div class="drop" id="pfDrop"><div id="pfFileTxt">${p.fileName ? esc(p.fileName) : 'Fayl yoki ZIP tanlang'}</div><input type="file" id="pfFile"></div>
+        <div id="zipWrap" class="hidden"><label class="switch" style="margin-top:8px"><input type="checkbox" id="pfUnpackZip" checked> Har bir faylni alohida loyiha qilib chiqarish</label><div id="zipList" class="zip-box"></div></div>
       </div>
-      <div class="field"><label class="lbl">Yoki fayl havolasi (Google Drive / Telegram)</label><input class="inp" id="pfUrl" type="url" placeholder="https://" value="${esc(url)}"></div>
-      <div class="field"><label class="lbl">Demo havola (ixtiyoriy)</label><input class="inp" id="pfDemo" type="url" placeholder="https://" value="${esc(p.demoUrl || '')}"></div>
-      <label class="switch"><input type="checkbox" id="pfHide" ${p.hidden ? 'checked' : ''}> Katalogda yashirish</label>
-      <div class="m-foot"><button type="button" class="btn btn-ghost" id="pfCancel">Bekor qilish</button><button type="submit" class="btn btn-primary" id="pfSave"><i class="fa-solid fa-floppy-disk"></i> Saqlash</button></div>
-    </form>`, { onClose: () => document.removeEventListener('paste', onPaste) });
-
-  const zipWrap = m.el.querySelector('#zipWrap');
-  const zipList = m.el.querySelector('#zipList');
-  const unpackChk = m.el.querySelector('#pfUnpackZip');
-  const titleInp = m.el.querySelector('#pfTitle');
-
-  const pick = async f => {
-    if (!f) return;
-    if (f.size > MAX_FILE_MB * 1048576) return toast(`Fayl katta (maks ${MAX_FILE_MB} MB). Havola ishlating.`, 'err');
-    pickedFile = f; zipEntries = []; zipWrap.classList.add('hidden');
-    m.el.querySelector('#pfFileTxt').innerHTML = `<span style="color:var(--ok)"><i class="fa-solid fa-circle-check"></i> ${esc(f.name)}</span> · ${(f.size / 1048576).toFixed(2)} MB`;
+      <div class="field"><label class="lbl">Yoki havola (Drive / Telegram)</label><input class="inp" id="pfUrl" type="url" placeholder="https://"></div>
+      <div class="m-foot"><button type="button" class="btn btn-ghost" id="pfCancel">Bekor</button><button type="submit" class="btn btn-primary" id="pfSave">Saqlash</button></div>
+    </form>`);
+  const g = k => m.el.querySelector('#' + k);
+  g('pfCancel').onclick = m.close;
+  g('pfFile').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    if (f.size > MAX_FILE_MB * 1048576) return toast('Fayl juda katta', 'err');
+    pickedFile = f; zipEntries = []; g('zipWrap').classList.add('hidden');
+    g('pfFileTxt').textContent = `${f.name} (${(f.size / 1048576).toFixed(2)} MB)`;
     if (!id && /\.zip$/i.test(f.name) && window.JSZip) {
-      try {
-        const zip = await JSZip.loadAsync(f);
-        const entries = [];
-        for (const [path, entry] of Object.entries(zip.files)) {
-          if (entry.dir) continue;
-          const base = path.split('/').pop();
-          if (!base || base.startsWith('._') || base === '.DS_Store' || /__MACOSX\//.test(path)) continue;
-          const blob = await entry.async('blob');
-          entries.push({ path, name: base, title: titleFromFileName(base), blob, size: blob.size });
-        }
-        if (entries.length) {
-          zipEntries = entries;
-          unpackChk.checked = true;
-          zipWrap.classList.remove('hidden');
-          zipList.innerHTML = entries.map((e, i) => `<div><b>${i + 1}.</b> ${esc(e.title)} <span class="muted">(${esc(e.name)} · ${(e.size / 1024).toFixed(0)} KB)</span></div>`).join('');
-          toast(`ZIP ichidan ${entries.length} ta fayl topildi`, 'ok');
-        }
-      } catch (e) { toast("ZIP o'qilmadi, bitta fayl sifatida yuklanadi", 'warn'); }
+      const zip = await JSZip.loadAsync(f);
+      for (const [path, entry] of Object.entries(zip.files)) {
+        if (entry.dir) continue;
+        const base = path.split('/').pop();
+        if (!base || base.startsWith('._') || /__MACOSX\//.test(path)) continue;
+        const blob = await entry.async('blob');
+        zipEntries.push({ name: base, title: titleFromFileName(base), blob, size: blob.size });
+      }
+      if (zipEntries.length) {
+        g('zipWrap').classList.remove('hidden');
+        g('zipList').innerHTML = zipEntries.map((x, i) => `<div><b>${i + 1}.</b> ${esc(x.title)}</div>`).join('');
+      }
     }
   };
-
-  const onPaste = e => { const f = [...(e.clipboardData?.files || [])][0]; if (f) pick(f); };
-  document.addEventListener('paste', onPaste);
-  const drop = m.el.querySelector('#pfDrop');
-  m.el.querySelector('#pfFile').onchange = e => pick(e.target.files[0]);
-  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
-  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
-  drop.addEventListener('drop', e => pick(e.dataTransfer.files[0]));
-  m.el.querySelector('#pfCancel').onclick = m.close;
-
-  m.el.querySelector('#pf').onsubmit = async e => {
-    e.preventDefault();
-    const g = k => m.el.querySelector('#' + k);
-    const btn = g('pfSave');
-    const isBatchZip = !id && zipEntries.length > 0 && unpackChk.checked;
-    const rawTitle = g('pfTitle').value.trim();
-    if (!isBatchZip && !rawTitle) return toast('Loyiha nomini kiriting', 'err');
-
-    busy(btn, true, isBatchZip ? `${zipEntries.length} ta loyiha yuklanmoqda` : (pickedFile ? 'Fayl yuklanmoqda' : 'Saqlanmoqda'));
+  g('pf').onsubmit = async e => {
+    e.preventDefault(); const btn = g('pfSave'); busy(btn, true, 'Yuklanmoqda...');
     try {
-      const cat = g('pfCat').value;
-      const price = Number(g('pfPrice').value);
-      const desc = g('pfDesc').value.trim();
-      const demoUrl = g('pfDemo').value.trim() || null;
-      const hidden = g('pfHide').checked;
-      const fUrl = g('pfUrl').value.trim();
-
-      if (isBatchZip) {
-        let added = 0;
+      const cat = g('pfCat').value, price = Number(g('pfPrice').value), desc = g('pfDesc').value.trim(), rawTitle = g('pfTitle').value.trim();
+      if (!id && zipEntries.length && g('pfUnpackZip').checked) {
+        let i = 0;
         for (const item of zipEntries) {
           const pid = db.ref('projects').push().key;
-          const dataUrl = await blobToDataUrl(new Blob([item.blob], { type: mimeFromName(item.name) }));
-          const now = Date.now() + added;
+          const title = rawTitle ? `${rawTitle} — ${item.title}` : item.title;
+          const coverData = autoCoverDataUrl({ title, category: cat, price, description: desc });
+          const dataUrl = await blobToDataUrl(item.blob);
           const up = {
             ['project_files/' + pid + '/data']: dataUrl,
             ['project_files/' + pid + '/name']: item.name,
-            ['project_files/' + pid + '/url']: null
+            ['projects/' + pid]: { title, category: cat, price, description: desc, coverData, fileName: item.name, fileSize: item.size, hasFile: true, hidden: false, createdAt: Date.now() + i, updatedAt: Date.now() + i }
           };
-          const meta = {
-            title: rawTitle ? `${rawTitle} — ${item.title}` : item.title,
-            category: cat,
-            price,
-            description: desc,
-            demoUrl,
-            hidden,
-            fileName: item.name,
-            fileSize: item.size,
-            hasFile: true,
-            createdAt: now,
-            updatedAt: now
-          };
-          Object.entries(meta).forEach(([k, v]) => up['projects/' + pid + '/' + k] = v);
-          await db.ref().update(up);
-          added++;
-          btn.innerHTML = `<span class="spin"></span> ${added}/${zipEntries.length} yuklandi`;
+          await db.ref().update(up); i++;
         }
-        toast(`${added} ta loyiha alohida qo'shildi ✅`, 'ok');
-        m.close();
-        return;
+        toast(`${i} ta loyiha muqovasi bilan yuklandi ✅`, 'ok'); m.close(); return;
       }
-
+      if (!rawTitle) throw new Error('Nom kiriting');
       const pid = id || db.ref('projects').push().key;
-      const meta = { title: rawTitle, category: cat, price, description: desc, demoUrl, hidden, updatedAt: Date.now() };
-      const up = {};
+      const coverData = autoCoverDataUrl({ title: rawTitle, category: cat, price, description: desc });
+      const meta = { title: rawTitle, category: cat, price, description: desc, coverData, hidden: !!p.hidden, updatedAt: Date.now() };
       if (!id) meta.createdAt = Date.now();
-      let hasFile = !!(fUrl || p.fileName || p.fileData);
+      const up = { ['project_files/' + pid + '/url']: g('pfUrl').value.trim() || null };
       if (pickedFile) {
-        const data = await blobToDataUrl(pickedFile);
-        up['project_files/' + pid + '/data'] = data;
+        up['project_files/' + pid + '/data'] = await blobToDataUrl(pickedFile);
         up['project_files/' + pid + '/name'] = pickedFile.name;
-        meta.fileName = pickedFile.name; meta.fileSize = pickedFile.size; meta.fileData = null; hasFile = true;
+        meta.fileName = pickedFile.name; meta.fileSize = pickedFile.size; meta.hasFile = true;
       }
-      up['project_files/' + pid + '/url'] = fUrl || null; meta.fileUrl = null; meta.hasFile = hasFile;
       Object.entries(meta).forEach(([k, v]) => up['projects/' + pid + '/' + k] = v);
       await db.ref().update(up);
-      toast(id ? 'Saqlandi ✅' : "Loyiha e'lon qilindi ✅", 'ok'); m.close();
-    } catch (err) { toast('Xato: ' + err.message, 'err'); busy(btn, false); }
+      toast('Saqlandi ✅', 'ok'); m.close();
+    } catch (err) { toast(err.message, 'err'); busy(btn, false); }
   };
 }
 function renderUsers() {
-  const q = ($('userSearch').value || '').toLowerCase(), by = {};
-  P().forEach(p => { const u = by[p.deviceId] ||= { id: p.deviceId, name: p.studentName, contact: p.studentContact, paid: 0, n: 0, last: p.createdAt }; if (p.status === 'approved' && !p.manual) u.paid += Number(p.paidAmount || 0); u.n++; });
-  const rows = Object.values(by).filter(u => (`${u.name} ${u.contact} ${u.id}`).toLowerCase().includes(q)).sort((a, b) => b.last - a.last);
-  $('usersBox').innerHTML = rows.length ? `<div class="tablewrap"><table><thead><tr><th>Foydalanuvchi</th><th>Xaridlar</th><th>Sarflagan</th><th>PRO</th><th></th></tr></thead><tbody>${rows.map(u => {
-    const pro = activePro(u.id);
-    return `<tr><td><b>${esc(u.name)}</b><div class="muted" style="font-size:12px">${esc(u.contact)} · <span class="mono">${esc(u.id)}</span></div></td><td>${u.n}</td><td>${fmt(u.paid)} UZS</td><td>${pro ? `<span class="badge b-ok">👑 ${pro > 1e14 ? 'Cheksiz' : dmy(pro)}</span>` : '<span class="badge b-mut">Yo\'q</span>'}</td>
-    <td style="text-align:right;white-space:nowrap">${pro ? `<button class="btn btn-bad btn-sm" onclick="revokePro('${u.id}')">PRO'ni olish</button>` : `<button class="btn btn-ghost btn-sm" onclick="grantPro('${u.id}','${esc(u.name).replace(/'/g, '')}','${esc(u.contact).replace(/'/g, '')}')">+30 kun PRO</button>`}</td></tr>`;
-  }).join('')}</tbody></table></div>` : '<div class="empty"><i class="fa-regular fa-user"></i>Foydalanuvchilar topilmadi</div>';
-  const o = Object.entries(S.orders).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
-  $('ordersList').innerHTML = o.length ? o.map(([k, x]) => `<div class="item"><div class="item-head"><div class="item-title">${esc(x.studentName)}</div><button class="btn btn-bad btn-sm" onclick="delOrder('${k}')" aria-label="O'chirish"><i class="fa-solid fa-trash"></i></button></div><div class="muted" style="font-size:12.5px"><i class="fa-brands fa-telegram"></i> ${esc(x.studentContact)}</div><div style="font-size:13px">${esc(x.topic)}</div></div>`).join('') : '<div class="empty" style="padding:14px"><i class="fa-regular fa-clipboard"></i>Zakazlar yo\'q</div>';
-}
-async function delOrder(k) { if (await confirmBox({ title: "Zakazni o'chirish", text: "Bu zakaz o'chiriladi.", ok: "O'chirish", danger: true })) db.ref('orders/' + k).remove(); }
-async function grantPro(dev, name, contact) {
-  if (!await confirmBox({ title: 'PRO berish', text: `${name} uchun 30 kunlik AI PRO qo'lda beriladi.`, ok: 'Berish' })) return;
-  await db.ref('purchases').push({ deviceId: dev, studentName: name, studentContact: contact, isAiPremium: true, manual: true, paidAmount: 0, status: 'approved', createdAt: Date.now(), approvedAt: Date.now(), expiresAt: Date.now() + 30 * DAY });
-  toast('PRO berildi 👑', 'ok');
-}
-function grantByCode() {
-  const c = $('grantCode').value.trim(); if (!/^dev_[a-z0-9]{5,}$/i.test(c)) return toast("Qurilma kodi noto'g'ri", 'err');
-  grantPro(c, $('grantName').value.trim() || 'Qo\'lda', '—').then(() => { $('grantCode').value = ''; $('grantName').value = ''; });
-}
-async function revokePro(dev) {
-  if (!await confirmBox({ title: "PRO'ni olib qo'yish", text: "Foydalanuvchining barcha faol PRO obunalari tugatiladi.", ok: 'Olib qo\'yish', danger: true })) return;
-  const up = {}; P().filter(p => p.deviceId === dev && p.isAiPremium && p.status === 'approved').forEach(p => { up['purchases/' + p.id + '/status'] = 'revoked'; up['purchases/' + p.id + '/rejectReason'] = 'Admin tomonidan bekor qilindi'; });
-  await db.ref().update(up); toast('PRO olib qo\'yildi', 'warn');
+  const by = {}; P().forEach(p => { by[p.deviceId] ||= { id: p.deviceId, name: p.studentName, contact: p.studentContact, n: 0 }; by[p.deviceId].n++; });
+  $('usersBox').innerHTML = `<div class="tablewrap"><table><thead><tr><th>Ism</th><th>Kontakt</th><th>Xarid</th></tr></thead><tbody>${Object.values(by).map(u => `<tr><td>${esc(u.name)}</td><td>${esc(u.contact)}</td><td>${u.n}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function renderSet() {
-  const s = S.settings, set = (id, v) => { const e = $(id); if (e && document.activeElement !== e && !e.dataset.dirty) e.value = v ?? ''; };
-  set('sFree', s.free_limit ?? 5); set('sPrice', s.ai_price ?? 25000); set('sModel', s.gemini_model || ''); set('sAnn', s.announcement || ''); set('sBot', s.bot_username || '');
-  if (document.activeElement !== $('sMaint')) $('sMaint').checked = !!s.maintenance;
-  const c = Object.entries(S.cards);
-  $('cardsList').innerHTML = c.length ? c.map(([k, x]) => `<div class="item" style="flex-direction:row;align-items:center;justify-content:space-between"><div><div class="mono" style="font-weight:700">${esc(x.number)}</div><div class="muted" style="font-size:12.5px">${esc(x.holder)} · ${esc(x.bank || '')}</div></div><button class="btn btn-bad btn-sm" onclick="delCard('${k}')" aria-label="O'chirish"><i class="fa-solid fa-trash"></i></button></div>`).join('') : '<div class="alert w"><i class="fa-solid fa-triangle-exclamation"></i><span>Karta qo\'shilmagan. Talabalar to\'lov qila olmaydi.</span></div>';
+  const s = S.settings;
+  $('sFree').value = s.free_limit ?? 5; $('sPrice').value = s.ai_price ?? 25000;
+  $('sModel').value = s.gemini_model || ''; $('sBot').value = s.bot_username || '';
+  $('sAnn').value = s.announcement || ''; $('sMaint').checked = !!s.maintenance;
+  $('cardsList').innerHTML = Object.entries(S.cards).map(([k, x]) => `<div class="item row between"><span class="mono">${esc(x.number)}</span><button class="btn btn-bad btn-sm" onclick="db.ref('settings/cards/${k}').remove()">O'chirish</button></div>`).join('') || '<div class="muted">Karta yo\'q</div>';
 }
-document.addEventListener('input', e => { if (['sFree', 'sPrice', 'sModel', 'sAnn', 'sBot'].includes(e.target.id)) e.target.dataset.dirty = 1; });
 async function saveSettings(e) {
-  e.preventDefault(); const btn = $('setBtn'); busy(btn, true, 'Saqlanmoqda');
-  try {
-    await db.ref('settings').update({ free_limit: Number($('sFree').value), ai_price: Number($('sPrice').value), gemini_model: $('sModel').value.trim() || null, announcement: $('sAnn').value.trim() || null, bot_username: $('sBot').value.trim().replace(/^@/, '') || null, maintenance: $('sMaint').checked });
-    ['sFree', 'sPrice', 'sModel', 'sAnn', 'sBot'].forEach(i => delete $(i).dataset.dirty); toast('Sozlamalar saqlandi ✅', 'ok');
-  } catch (err) { toast('Xato: ' + err.message, 'err'); }
-  busy(btn, false);
+  e.preventDefault();
+  await db.ref('settings').update({ free_limit: Number($('sFree').value), ai_price: Number($('sPrice').value), gemini_model: $('sModel').value.trim() || null, bot_username: $('sBot').value.trim().replace(/^@/, '') || null, announcement: $('sAnn').value.trim() || null, maintenance: $('sMaint').checked });
+  toast('Sozlamalar saqlandi ✅', 'ok');
 }
 function fmtCard(i) { i.value = i.value.replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim(); }
 async function saveCard(e) {
-  e.preventDefault(); const n = $('cNumber').value;
-  if (n.replace(/\s/g, '').length !== 16) return toast("Karta raqami 16 ta raqam bo'lishi kerak", 'err');
-  try { await db.ref('settings/cards').push({ number: n, holder: $('cHolder').value.trim(), bank: $('cBank').value }); toast("Karta qo'shildi ✅", 'ok'); e.target.reset(); } catch (err) { toast('Xato: ' + err.message, 'err'); }
+  e.preventDefault();
+  await db.ref('settings/cards').push({ number: $('cNumber').value, holder: $('cHolder').value.trim(), bank: $('cBank').value });
+  e.target.reset(); toast("Karta qo'shildi ✅", 'ok');
 }
-async function delCard(k) { if (await confirmBox({ title: "Kartani o'chirish", text: "Karta talabalarga ko'rinmay qoladi.", ok: "O'chirish", danger: true })) db.ref('settings/cards/' + k).remove(); }
 function exportCsv() {
-  const rows = [['Sana', 'Ism', 'Kontakt', 'Mahsulot', "To'langan", 'Holat', 'Tasdiqlangan sana']].concat(P().map(p => [new Date(p.createdAt).toISOString(), p.studentName, p.studentContact, itemName(p), p.paidAmount, p.status, p.approvedAt ? new Date(p.approvedAt).toISOString() : '']));
-  const csv = '﻿' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'toplovlar-' + dkey(Date.now()) + '.csv'; a.click();
+  const rows = [['Sana', 'Ism', 'Kontakt', 'Summa', 'Holat']].concat(P().map(p => [new Date(p.createdAt).toISOString(), p.studentName, p.studentContact, p.paidAmount, p.status]));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'tolovlar.csv'; a.click();
 }
-if (AUTH_MODE === 'pin') { if (ls.get('adm_ok', '') === '1') showApp(); else showLogin(); }
-else auth.onAuthStateChanged(u => { if (u && u.email === ADMIN_EMAIL) showApp(); else { if (u) auth.signOut(); showLogin(); } });
+function exportProjectsJson() {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S.projects, null, 2)], { type: 'application/json' })); a.download = 'eduprojects-backup-' + dkey(Date.now()) + '.json'; a.click();
+}
+if (ls.get('adm_ok', '') === '1') showApp(); else showLogin();
 window.addEventListener('hashchange', () => started && go(location.hash.slice(1)));
 </script>
 </body>
