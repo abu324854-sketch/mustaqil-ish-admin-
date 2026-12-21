@@ -8,9 +8,7 @@
 <title>EduProjects · Admin</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
   --bg:#f4f6fb;--surface:#ffffff;--surface2:#f1f4fa;--border:#e2e8f2;--text:#0f172a;--muted:#64748b;
@@ -30,7 +28,6 @@ button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hidden{display:none!important}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-
 /* ---------- Kirish ---------- */
 #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
 .login-card{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:32px 28px;box-shadow:var(--shadow);text-align:center}
@@ -40,7 +37,6 @@ button{cursor:pointer;border:0;background:none}
 .pin-wrap{position:relative}
 .pin-wrap input{text-align:center;letter-spacing:.35em;font-size:18px}
 .err{color:var(--bad);font-size:12.5px;min-height:18px;margin-top:10px}
-
 /* ---------- Umumiy elementlar ---------- */
 .inp{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:11px 13px;outline:none;transition:border-color .15s}
 .inp:focus{border-color:var(--accent)}
@@ -80,7 +76,6 @@ label.lbl{display:block;font-size:12px;color:var(--muted);margin:0 0 6px;font-we
 .trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .empty{text-align:center;padding:34px 12px;color:var(--muted)}
 .empty i{font-size:28px;display:block;margin-bottom:10px;opacity:.6}
-
 /* ---------- Karkas ---------- */
 #app{display:flex;min-height:100vh}
 aside{width:248px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
@@ -102,7 +97,6 @@ main{flex:1;min-width:0;padding:26px clamp(14px,3vw,36px) 40px;max-width:1180px}
 .view{display:none}.view.on{display:block;animation:fade .2s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .bottom-nav{display:none}
-
 /* ---------- Dashboard ---------- */
 .kpi{padding:16px 18px}
 .kpi .k-l{font-size:12px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:7px}
@@ -113,7 +107,6 @@ main{flex:1;min-width:0;padding:26px clamp(14px,3vw,36px) 40px;max-width:1180px}
 .bar-row{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;margin:9px 0;font-size:13px}
 .bar-track{height:9px;border-radius:99px;background:var(--surface2);overflow:hidden}
 .bar-fill{height:100%;border-radius:99px;background:var(--accent)}
-
 /* ---------- Ro'yxatlar ---------- */
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -140,7 +133,6 @@ th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05e
 td{padding:12px;border-bottom:1px solid var(--border);vertical-align:middle}
 tr:last-child td{border-bottom:0}
 .tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
-
 /* ---------- Modal / Toast ---------- */
 .overlay{position:fixed;inset:0;background:rgba(5,8,16,.62);backdrop-filter:blur(6px);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .15s ease}
 .modal{background:var(--surface);border:1px solid var(--border);border-radius:22px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;padding:22px;box-shadow:var(--shadow)}
@@ -159,7 +151,6 @@ tr:last-child td{border-bottom:0}
 .receipt-img{width:100%;max-height:70vh;object-fit:contain;border-radius:14px;border:1px solid var(--border);background:var(--surface2)}
 .spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:sp .7s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-
 /* ---------- Telefon ---------- */
 @media(max-width:860px){
   aside{display:none}
@@ -180,7 +171,6 @@ tr:last-child td{border-bottom:0}
 </style>
 </head>
 <body>
-
 <!-- ======================= KIRISH ======================= -->
 <section id="login" class="hidden">
   <form class="login-card" onsubmit="doLogin(event)" autocomplete="off">
@@ -194,7 +184,6 @@ tr:last-child td{border-bottom:0}
     <div class="err" id="loginErr" role="alert"></div>
   </form>
 </section>
-
 <!-- ======================= ILOVA ======================= -->
 <div id="app" class="hidden">
   <aside>
@@ -205,7 +194,6 @@ tr:last-child td{border-bottom:0}
       <button class="btn btn-bad btn-sm" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Chiqish</button>
     </div>
   </aside>
-
   <main>
     <div class="top">
       <div><h1 id="pageTitle">Boshqaruv</h1><div class="sub" id="pageSub"></div></div>
@@ -214,7 +202,6 @@ tr:last-child td{border-bottom:0}
         <button class="btn btn-ghost btn-sm" onclick="logout()" id="logoutMini" style="display:none" aria-label="Chiqish"><i class="fa-solid fa-right-from-bracket"></i></button>
       </div>
     </div>
-
     <!-- Boshqaruv -->
     <section class="view" id="v-dash">
       <div class="grid g-kpi" id="kpis"></div>
@@ -225,14 +212,12 @@ tr:last-child td{border-bottom:0}
         <div class="card" style="grid-column:1/-1"><h2><i class="fa-solid fa-hourglass-half"></i> Tasdiq kutayotganlar</h2><div id="dashPending" class="list"></div></div>
       </div>
     </section>
-
     <!-- To'lovlar -->
     <section class="view" id="v-pay">
       <div class="toolbar"><input class="inp" id="paySearch" placeholder="Ism, kontakt yoki loyiha bo'yicha qidirish" oninput="renderPay()" aria-label="Qidirish"></div>
       <div class="chips" id="payChips" style="margin-bottom:14px"></div>
       <div class="list" id="payList"></div>
     </section>
-
     <!-- Loyihalar -->
     <section class="view" id="v-proj">
       <div class="toolbar between" style="justify-content:space-between">
@@ -241,7 +226,6 @@ tr:last-child td{border-bottom:0}
       </div>
       <div class="pgrid" id="projList"></div>
     </section>
-
     <!-- Foydalanuvchilar -->
     <section class="view" id="v-users">
       <div class="card" style="margin-bottom:14px">
@@ -256,7 +240,6 @@ tr:last-child td{border-bottom:0}
       <div id="usersBox"></div>
       <div class="card" style="margin-top:14px"><h2><i class="fa-solid fa-list-check"></i> Talabalar zakazlari</h2><div id="ordersList" class="list"></div></div>
     </section>
-
     <!-- Sozlamalar -->
     <section class="view" id="v-set">
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
@@ -286,40 +269,28 @@ tr:last-child td{border-bottom:0}
           <h2><i class="fa-solid fa-file-export"></i> Ma'lumotlar</h2>
           <p class="muted" style="margin-bottom:12px;font-size:13px">Barcha to'lovlarni Excel'da ochiladigan CSV fayl sifatida yuklab oling.</p>
           <button class="btn btn-ghost" onclick="exportCsv()"><i class="fa-solid fa-download"></i> To'lovlar (CSV)</button>
-          <div class="alert w" style="margin-top:16px"><i class="fa-solid fa-triangle-exclamation"></i><span>Eski <b class="mono">settings/gemini_api_key</b> yozuvi bazada qolgan bo'lsa, Firebase konsolida o'chiring. Kalit endi faqat serverda (Vercel) saqlanadi.</span></div>
+          <div class="alert w" style="margin-top:16px"><i class="fa-solid fa-database"></i><span>Baza: <b>Supabase</b> (<span class="mono">ejnihdgcvwpcvlwunbyy</span>). Ma'lumotlar har 8 soniyada avtomatik yangilanadi.</span></div>
         </div>
       </div>
     </section>
   </main>
-
   <nav class="bottom-nav" id="bottomNav"></nav>
 </div>
-
 <div id="toasts" aria-live="polite"></div>
-
 <script>
-/* ============================ SOZLAMA ============================ */
-const AUTH_MODE = 'pin';            // 'pin' = parol shu faylda (Firebase Auth kerak emas) | 'firebase' = Firebase Auth orqali (xavfsizroq)
-const ADMIN_PIN = '2007080411';     // 'pin' rejimida admin kodi (parolni shu yerda o'zgartirasiz)
-const ADMIN_EMAIL = 'admin@eduprojects.uz';   // faqat 'firebase' rejimida   // Firebase Auth'da shu email bilan foydalanuvchi yarating (parol = admin kodi)
+/* ============================ SOZLAMA (SUPABASE) ============================ */
+const ADMIN_PIN = '2007080411';
 const MAX_FILE_MB = 9;
-const firebaseConfig = {
-  apiKey: "AIzaSyDMmB0tW-JGizWSOdlFJJd68p6sksrlS_8",
-  authDomain: "mustaqil-ish-63c2c.firebaseapp.com",
-  projectId: "mustaqil-ish-63c2c",
-  databaseURL: "https://mustaqil-ish-63c2c-default-rtdb.firebaseio.com",
-  storageBucket: "mustaqil-ish-63c2c.firebasestorage.app",
-  messagingSenderId: "577427329404",
-  appId: "1:577427329404:web:e3ac004474ff1c9d5454f9"
-};
-firebase.initializeApp(firebaseConfig);
-const auth = AUTH_MODE === 'firebase' ? firebase.auth() : null, db = firebase.database();
+const SUPABASE_URL = 'https://ejnihdgcvwpcvlwunbyy.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_pzUUAM0lI2MY4yVD9065iQ_HefGh6eg';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 /* ============================ YORDAMCHILAR ============================ */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = n => Number(n || 0).toLocaleString('ru-RU');
 const DAY = 864e5;
+const uid = (p = 'id') => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 const dkey = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const MON = ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek'], WD = ['yakshanba', 'dushanba', 'seshanba', 'chorshanba', 'payshanba', 'juma', 'shanba'];
 const p2 = n => String(n).padStart(2, '0');
@@ -358,12 +329,14 @@ function confirmBox({ title, text, ok = 'Tasdiqlash', danger = false, input = nu
     });
   });
 }
-async function tgStatus(id) {   // talabaga Telegram orqali xabar (bot ulangan bo'lsa)
+async function tgStatus(id) {
   try {
-    const headers = { 'Content-Type': 'application/json' };
-    if (AUTH_MODE === 'firebase') headers.Authorization = 'Bearer ' + await auth.currentUser.getIdToken(); else headers['x-admin-pin'] = ADMIN_PIN;
-    await fetch('/api/notify', { method: 'POST', headers, body: JSON.stringify({ purchaseId: id, event: 'status' }) });
-  } catch (e) { /* server sozlanmagan bo'lishi mumkin: jim o'tamiz */ }
+    await fetch('/api/notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-admin-pin': ADMIN_PIN },
+      body: JSON.stringify({ purchaseId: id, event: 'status' })
+    });
+  } catch (e) {}
 }
 const busy = (btn, on, txt) => { if (!btn) return; if (on) { btn.dataset.t = btn.innerHTML; btn.disabled = true; btn.innerHTML = `<span class="spin"></span> ${txt || ''}`; } else { btn.disabled = false; btn.innerHTML = btn.dataset.t || btn.innerHTML; } };
 
@@ -371,40 +344,21 @@ const busy = (btn, on, txt) => { if (!btn) return; if (on) { btn.dataset.t = btn
 let fails = Number(ls.get('adm_fails', 0)), lockUntil = Number(ls.get('adm_lock', 0));
 function showApp() { $('login').classList.add('hidden'); $('app').classList.remove('hidden'); startApp(); }
 function showLogin() { stopApp(); $('app').classList.add('hidden'); $('login').classList.remove('hidden'); }
-async function doLogin(e) {
+function doLogin(e) {
   e.preventDefault();
   const now = Date.now(), pin = $('pin').value.trim();
   if (lockUntil > now) { $('loginErr').textContent = `Ko'p urinish. ${Math.ceil((lockUntil - now) / 1000)} soniyadan so'ng qayta urinib ko'ring.`; return; }
   $('loginErr').textContent = '';
-  if (AUTH_MODE === 'pin') {
-    if (pin === ADMIN_PIN) { fails = 0; ls.set('adm_fails', 0); ls.set('adm_ok', '1'); $('pin').value = ''; showApp(); return; }
-    fails++; ls.set('adm_fails', fails);
-    if (fails >= 5) { lockUntil = Date.now() + 60000; ls.set('adm_lock', lockUntil); fails = 0; ls.set('adm_fails', 0); }
-    $('loginErr').textContent = "Kod noto'g'ri."; $('pin').value = ''; return;
-  }
-  const btn = $('loginBtn'); busy(btn, true, 'Tekshirilmoqda');
-  try {
-    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-    await auth.signInWithEmailAndPassword(ADMIN_EMAIL, pin);
-    fails = 0; ls.set('adm_fails', 0);
-  } catch (err) {
-    fails++; ls.set('adm_fails', fails);
-    if (fails >= 5) { lockUntil = Date.now() + 60000; ls.set('adm_lock', lockUntil); fails = 0; ls.set('adm_fails', 0); }
-    const code = err.code || '';
-    $('loginErr').textContent = ['auth/wrong-password', 'auth/invalid-credential', 'auth/invalid-login-credentials'].includes(code) ? "Kod noto'g'ri."
-      : code === 'auth/user-not-found' ? "Admin foydalanuvchi Firebase'da yaratilmagan (README'ga qarang)."
-      : code === 'auth/too-many-requests' ? "Juda ko'p urinish. Birozdan so'ng qayta urining."
-      : code === 'auth/network-request-failed' ? 'Internet aloqasini tekshiring.'
-      : code === 'auth/operation-not-allowed' ? "Firebase'da Email/Parol kirish yoqilmagan." : 'Xatolik: ' + (err.message || code);
-    $('pin').value = '';
-  }
-  busy(btn, false);
+  if (pin === ADMIN_PIN) { fails = 0; ls.set('adm_fails', 0); ls.set('adm_ok', '1'); $('pin').value = ''; showApp(); return; }
+  fails++; ls.set('adm_fails', fails);
+  if (fails >= 5) { lockUntil = Date.now() + 60000; ls.set('adm_lock', lockUntil); fails = 0; ls.set('adm_fails', 0); }
+  $('loginErr').textContent = "Kod noto'g'ri."; $('pin').value = '';
 }
-function logout() { ls.set('adm_ok', ''); if (AUTH_MODE === 'firebase') auth.signOut(); else showLogin(); }
+function logout() { ls.set('adm_ok', ''); showLogin(); }
 
-/* ============================ HOLAT ============================ */
+/* ============================ HOLAT & SUPABASE SYNC ============================ */
 const S = { projects: {}, purchases: {}, orders: {}, settings: {}, stats: {}, cards: {} };
-let refs = [], started = false, tab = 'dash', payFilter = 'pending';
+let pollTimer = null, started = false, tab = 'dash', payFilter = 'pending';
 const NAV = [
   { id: 'dash', t: 'Boshqaruv', i: 'gauge-high' },
   { id: 'pay', t: "To'lovlar", i: 'receipt' },
@@ -412,21 +366,60 @@ const NAV = [
   { id: 'users', t: 'Foydalanuvchilar', i: 'users' },
   { id: 'set', t: 'Sozlamalar', i: 'gear' }
 ];
-function listen(path, key, query) {
-  const r = query ? query(db.ref(path)) : db.ref(path);
-  r.on('value', s => { S[key] = s.val() || {}; scheduleRender(); }, err => toast("Ruxsat yo'q: " + path + ' (Firebase rules ni tekshiring)', 'err'));
-  refs.push(r);
+
+const mapProjectRow = r => ({
+  title: r.title, category: r.category, price: r.price, description: r.description,
+  demoUrl: r.demo_url, hidden: r.hidden, hasFile: r.has_file, fileName: r.file_name,
+  fileSize: r.file_size, createdAt: r.created_at, updatedAt: r.updated_at
+});
+const mapPurchaseRow = r => ({
+  deviceId: r.device_id, studentName: r.student_name, studentContact: r.student_contact,
+  projectId: r.project_id, isAiPremium: r.is_ai_premium, manual: r.manual,
+  paidAmount: r.paid_amount, status: r.status, receiptHash: r.receipt_hash,
+  rejectReason: r.reject_reason, createdAt: r.created_at, approvedAt: r.approved_at,
+  rejectedAt: r.rejected_at, expiresAt: r.expires_at
+});
+
+async function syncFromSupabase() {
+  const [proj, pur, ord, statsRes, sets, cards] = await Promise.all([
+    sb.from('projects').select('*'),
+    sb.from('purchases').select('*').order('created_at', { ascending: false }),
+    sb.from('orders').select('*').order('created_at', { ascending: false }),
+    sb.from('ai_stats').select('*').order('day_key', { ascending: false }).limit(10),
+    sb.from('app_settings').select('*'),
+    sb.from('cards').select('*')
+  ]);
+  if (proj.error) throw proj.error;
+  if (pur.error) throw pur.error;
+  if (ord.error) throw ord.error;
+  if (statsRes.error) throw statsRes.error;
+  if (sets.error) throw sets.error;
+  if (cards.error) throw cards.error;
+
+  S.projects = Object.fromEntries((proj.data || []).map(r => [r.id, mapProjectRow(r)]));
+  S.purchases = Object.fromEntries((pur.data || []).map(r => [r.id, mapPurchaseRow(r)]));
+  S.orders = Object.fromEntries((ord.data || []).map(r => [r.id, {
+    studentName: r.student_name, studentContact: r.student_contact, topic: r.topic, createdAt: r.created_at
+  }]));
+  S.stats = Object.fromEntries((statsRes.data || []).map(r => [r.day_key, r.tools || {}]));
+  const obj = {}; (sets.data || []).forEach(r => { obj[r.key] = r.value; }); S.settings = obj;
+  S.cards = Object.fromEntries((cards.data || []).map(r => [r.id, {
+    number: r.number, holder: r.holder, bank: r.bank
+  }]));
+  scheduleRender();
 }
+
 function startApp() {
-  if (started) return; started = true;
-  listen('projects', 'projects'); listen('purchases', 'purchases'); listen('orders', 'orders');
-  listen('ai_stats', 'stats', r => r.limitToLast(10));
-  [['free_limit'], ['ai_price'], ['gemini_model'], ['maintenance'], ['announcement'], ['bot_username']].forEach(([k]) => { const r = db.ref('settings/' + k); r.on('value', s => { S.settings[k] = s.val(); scheduleRender(); }); refs.push(r); });
-  listen('settings/cards', 'cards');
-  buildNav(); go(location.hash.slice(1) || 'dash');
+  if (started) return;
+  started = true;
+  buildNav();
+  go(location.hash.slice(1) || 'dash');
+  syncFromSupabase().catch(e => toast('Supabase xato: ' + e.message, 'err'));
+  pollTimer = setInterval(() => syncFromSupabase().catch(() => {}), 8000);
 }
-function stopApp() { refs.forEach(r => r.off()); refs = []; started = false; }
+function stopApp() { clearInterval(pollTimer); pollTimer = null; started = false; }
 let raf = 0; function scheduleRender() { cancelAnimationFrame(raf); raf = requestAnimationFrame(renderAll); }
+
 function buildNav() {
   $('sideNav').innerHTML = NAV.map(n => `<button class="nav-item" data-t="${n.id}" onclick="go('${n.id}')"><i class="fa-solid fa-${n.i}"></i>${n.t}<span class="nav-count hidden" data-c="${n.id}"></span></button>`).join('');
   $('bottomNav').innerHTML = NAV.map(n => `<button class="bn" data-t="${n.id}" onclick="go('${n.id}')"><i class="fa-solid fa-${n.i}"></i>${n.id === 'users' ? 'Foydalanuvchi' : n.t}<span class="nav-count hidden" data-c="${n.id}"></span></button>`).join('');
@@ -448,7 +441,6 @@ const stamp = p => p.approvedAt || p.createdAt || 0;
 function itemName(p) { return p.isAiPremium ? '👑 AI PRO obuna' : (S.projects[p.projectId]?.title || "O'chirilgan loyiha"); }
 function expected(p) { return p.isAiPremium ? Number(S.settings.ai_price || 25000) : Number(S.projects[p.projectId]?.price || 0); }
 function activePro(devId) { const now = Date.now(); return P().filter(p => p.deviceId === devId && p.isAiPremium && p.status === 'approved' && (!p.expiresAt || p.expiresAt > now)).reduce((m, p) => Math.max(m, p.expiresAt || 1e15), 0); }
-
 function stats() {
   const all = P(), ok = all.filter(p => p.status === 'approved' && !p.manual), now = Date.now(), t0 = dkey(now), m0 = t0.slice(0, 7);
   const sum = a => a.reduce((s, p) => s + Number(p.paidAmount || 0), 0);
@@ -466,7 +458,6 @@ function renderAll() {
   $('pageSub').textContent = subs[tab] || '';
   ({ dash: renderDash, pay: renderPay, proj: renderProj, users: renderUsers, set: renderSet })[tab]();
 }
-
 function renderDash() {
   const st = stats();
   const kpi = (l, v, s, ic, hl) => `<div class="card kpi ${hl ? 'hl' : ''}"><div class="k-l"><i class="fa-solid fa-${ic}"></i>${l}</div><div class="k-v">${v}</div><div class="k-s">${s}</div></div>`;
@@ -475,18 +466,15 @@ function renderDash() {
     + kpi('Bugun', fmt(st.today) + ' UZS', 'bugungi tushum', 'sun')
     + kpi('Kutilmoqda', st.pend.length, fmt(st.pendSum) + ' UZS', 'hourglass-half')
     + kpi('Faol PRO', st.pro, `${st.devs} ta qurilmadan`, 'crown');
-  // Daromad grafigi (14 kun)
   const days = [...Array(14)].map((_, i) => { const d = new Date(Date.now() - (13 - i) * DAY); return { k: dkey(d), l: d.getDate(), v: 0 }; });
   P().filter(p => p.status === 'approved' && !p.manual).forEach(p => { const d = days.find(x => x.k === dkey(stamp(p))); if (d) d.v += Number(p.paidAmount || 0); });
   const max = Math.max(1, ...days.map(d => d.v)), W = 700, H = 190, bw = W / 14;
   $('chart').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Kunlik daromad grafigi">
     ${[0.25, 0.5, 0.75, 1].map(f => `<line x1="0" x2="${W}" y1="${150 - 130 * f}" y2="${150 - 130 * f}" stroke="var(--border)" stroke-dasharray="3 4"/>`).join('')}
     ${days.map((d, i) => { const h = d.v / max * 130; return `<g><title>${d.k}: ${fmt(d.v)} UZS</title><rect x="${i * bw + 7}" y="${150 - h}" width="${bw - 14}" height="${Math.max(h, d.v ? 3 : 1.5)}" rx="5" fill="${d.v ? 'var(--accent)' : 'var(--border)'}"/><text x="${i * bw + bw / 2}" y="172" text-anchor="middle" font-size="11" fill="var(--muted)">${d.l}</text></g>`; }).join('')}</svg>`;
-  // Eng ko'p sotilgan
   const by = {}; P().filter(p => p.status === 'approved' && !p.isAiPremium && !p.manual).forEach(p => { const o = by[p.projectId] ||= { n: 0, s: 0 }; o.n++; o.s += Number(p.paidAmount || 0); });
   const top = Object.entries(by).sort((a, b) => b[1].n - a[1].n).slice(0, 5), mx = top[0]?.[1].n || 1;
   $('topProjects').innerHTML = top.length ? top.map(([id, o]) => `<div class="bar-row"><span class="trunc">${esc(S.projects[id]?.title || "O'chirilgan")}</span><div class="bar-track"><div class="bar-fill" style="width:${o.n / mx * 100}%"></div></div><b>${o.n} ta</b></div>`).join('') : '<div class="empty" style="padding:14px"><i class="fa-regular fa-folder-open"></i>Hozircha sotuv yo\'q</div>';
-  // AI foydalanish
   const tools = {}, keys = Object.keys(S.stats).sort().slice(-7);
   keys.forEach(k => Object.entries(S.stats[k] || {}).forEach(([t, n]) => tools[t] = (tools[t] || 0) + Number(n)));
   const tl = Object.entries(tools).sort((a, b) => b[1] - a[1]), tm = tl[0]?.[1] || 1;
@@ -525,25 +513,34 @@ function renderPay() {
 async function viewReceipt(id) {
   const m = modal(`<h3>Chek rasmi</h3><div class="m-sub">Yuklanmoqda...</div><div class="empty"><span class="spin"></span></div>`);
   try {
-    const d = (await db.ref('receipts/' + id).once('value')).val();
-    if (!d?.data) throw new Error('Chek rasmi topilmadi');
-    m.el.innerHTML = `<h3>Chek rasmi</h3><div class="m-sub">Rasmni yangi oynada ochish uchun ustiga bosing.</div><a href="${esc(d.data)}" target="_blank" rel="noopener"><img class="receipt-img" src="${esc(d.data)}" alt="Chek"></a><div class="m-foot"><button class="btn btn-ghost" id="rcClose">Yopish</button></div>`;
+    const { data, error } = await sb.from('receipts').select('data').eq('purchase_id', id).maybeSingle();
+    if (error) throw error;
+    if (!data?.data) throw new Error('Chek rasmi topilmadi');
+    m.el.innerHTML = `<h3>Chek rasmi</h3><div class="m-sub">Rasmni yangi oynada ochish uchun ustiga bosing.</div><a href="${esc(data.data)}" target="_blank" rel="noopener"><img class="receipt-img" src="${esc(data.data)}" alt="Chek"></a><div class="m-foot"><button class="btn btn-ghost" id="rcClose">Yopish</button></div>`;
     m.el.querySelector('#rcClose').onclick = m.close;
   } catch (e) { m.el.innerHTML = `<h3>Xato</h3><div class="m-sub">${esc(e.message)}</div><div class="m-foot"><button class="btn btn-ghost" id="rcClose">Yopish</button></div>`; m.el.querySelector('#rcClose').onclick = m.close; }
 }
-async function approve(id, btn) {
+async function approve(id) {
   const p = S.purchases[id]; if (!p) return;
   const exp = expected({ ...p }), warn = exp && Number(p.paidAmount) !== exp ? ` Diqqat: to'langan summa (${fmt(p.paidAmount)}) narxdan (${fmt(exp)}) farq qiladi.` : '';
   if (!await confirmBox({ title: "To'lovni tasdiqlash", text: `${p.studentName} — ${itemName({ ...p })}.${warn}`, ok: 'Tasdiqlash' })) return;
-  const upd = { status: 'approved', approvedAt: Date.now(), rejectReason: null };
-  if (p.isAiPremium) upd.expiresAt = Math.max(Date.now(), activePro(p.deviceId) < 1e15 ? activePro(p.deviceId) : 0) + 30 * DAY;
-  try { await db.ref('purchases/' + id).update(upd); toast('Tasdiqlandi ✅', 'ok'); tgStatus(id); } catch (e) { toast('Xato: ' + e.message, 'err'); }
+  const upd = { status: 'approved', approved_at: Date.now(), reject_reason: null };
+  if (p.isAiPremium) upd.expires_at = Math.max(Date.now(), activePro(p.deviceId) < 1e15 ? activePro(p.deviceId) : 0) + 30 * DAY;
+  try {
+    const { error } = await sb.from('purchases').update(upd).eq('id', id);
+    if (error) throw error;
+    toast('Tasdiqlandi ✅', 'ok'); await syncFromSupabase(); tgStatus(id);
+  } catch (e) { toast('Xato: ' + e.message, 'err'); }
 }
 async function reject(id, wasApproved) {
   const p = S.purchases[id]; if (!p) return;
   const reason = await confirmBox({ title: wasApproved ? 'Tasdiqlangan to\'lovni bekor qilish' : "To'lovni rad etish", text: `${p.studentName} — ${itemName({ ...p })}`, ok: wasApproved ? 'Bekor qilish' : 'Rad etish', danger: true, input: { label: 'Sabab (talabaga ko\'rinadi)', placeholder: "Masalan: Chekda summa ko'rinmayapti", value: '' } });
   if (reason === null) return;
-  try { await db.ref('purchases/' + id).update({ status: 'revoked', rejectReason: reason || null, rejectedAt: Date.now() }); toast('Rad etildi', 'warn'); tgStatus(id); } catch (e) { toast('Xato: ' + e.message, 'err'); }
+  try {
+    const { error } = await sb.from('purchases').update({ status: 'revoked', reject_reason: reason || null, rejected_at: Date.now() }).eq('id', id);
+    if (error) throw error;
+    toast('Rad etildi', 'warn'); await syncFromSupabase(); tgStatus(id);
+  } catch (e) { toast('Xato: ' + e.message, 'err'); }
 }
 
 /* ---- Loyihalar ---- */
@@ -554,20 +551,36 @@ function renderProj() {
   $('projList').innerHTML = items.length ? items.map(p => `<div class="item">
     <div class="item-head"><div class="grow"><div class="item-title">${esc(p.title)}</div><div class="muted" style="font-size:12.5px">${esc(p.category || '')}</div></div><span class="badge ${p.hidden ? 'b-mut' : 'b-ok'}">${p.hidden ? 'Yashirin' : 'Ko\'rinadi'}</span></div>
     <div style="font-size:20px;font-weight:800">${fmt(p.price)} <small class="muted" style="font-size:12px;font-weight:600">UZS</small></div>
-    <div class="kv"><span><i class="fa-solid fa-cart-shopping"></i> <b>${sales[p.id] || 0}</b> ta sotilgan</span><span>${p.fileName ? `<i class="fa-solid fa-paperclip"></i> ${esc(p.fileName)}${p.fileSize ? ' · ' + (p.fileSize / 1048576).toFixed(1) + ' MB' : ''}` : (p.hasFile || p.fileData || p.fileUrl ? '<i class="fa-solid fa-link"></i> Havola' : '<span style="color:var(--bad)"><i class="fa-solid fa-triangle-exclamation"></i> Fayl yo\'q</span>')}</span></div>
+    <div class="kv"><span><i class="fa-solid fa-cart-shopping"></i> <b>${sales[p.id] || 0}</b> ta sotilgan</span><span>${p.fileName ? `<i class="fa-solid fa-paperclip"></i> ${esc(p.fileName)}${p.fileSize ? ' · ' + (p.fileSize / 1048576).toFixed(1) + ' MB' : ''}` : (p.hasFile ? '<i class="fa-solid fa-link"></i> Havola' : '<span style="color:var(--bad)"><i class="fa-solid fa-triangle-exclamation"></i> Fayl yo\'q</span>')}</span></div>
     <div class="actions"><button class="btn btn-ghost btn-sm" onclick="openProjectForm('${p.id}')"><i class="fa-solid fa-pen"></i> Tahrirlash</button><button class="btn btn-ghost btn-sm" onclick="toggleHide('${p.id}')"><i class="fa-solid fa-eye${p.hidden ? '' : '-slash'}"></i> ${p.hidden ? 'Ko\'rsatish' : 'Yashirish'}</button><button class="btn btn-bad btn-sm" onclick="delProject('${p.id}')"><i class="fa-solid fa-trash"></i></button></div></div>`).join('')
     : '<div class="empty" style="grid-column:1/-1"><i class="fa-regular fa-folder-open"></i>Loyihalar yo\'q. «Yangi loyiha» tugmasini bosing.</div>';
 }
-async function toggleHide(id) { try { await db.ref('projects/' + id + '/hidden').set(!S.projects[id].hidden); } catch (e) { toast(e.message, 'err'); } }
+async function toggleHide(id) {
+  try {
+    const { error } = await sb.from('projects').update({ hidden: !S.projects[id].hidden }).eq('id', id);
+    if (error) throw error;
+    await syncFromSupabase();
+  } catch (e) { toast(e.message, 'err'); }
+}
 async function delProject(id) {
   if (!await confirmBox({ title: "Loyihani o'chirish", text: `«${S.projects[id]?.title}» va uning fayli butunlay o'chiriladi. Bu amalni qaytarib bo'lmaydi.`, ok: "O'chirish", danger: true })) return;
-  try { await db.ref().update({ ['projects/' + id]: null, ['project_files/' + id]: null }); toast("O'chirildi", 'ok'); } catch (e) { toast('Xato: ' + e.message, 'err'); }
+  try {
+    const { error } = await sb.from('projects').delete().eq('id', id);
+    if (error) throw error;
+    toast("O'chirildi", 'ok'); await syncFromSupabase();
+  } catch (e) { toast('Xato: ' + e.message, 'err'); }
 }
 let pickedFile = null;
 const CATS = ['Mustaqil ish', 'Kurs ishi', 'Referat', 'Taqdimot', 'Veb-sayt', 'Boshqa'];
 async function openProjectForm(id) {
   const p = id ? S.projects[id] : {}; pickedFile = null;
-  let url = ''; if (id) { try { url = (await db.ref('project_files/' + id + '/url').once('value')).val() || p.fileUrl || ''; } catch (e) {} }
+  let url = '';
+  if (id) {
+    try {
+      const { data } = await sb.from('project_files').select('url').eq('project_id', id).maybeSingle();
+      url = data?.url || '';
+    } catch (e) {}
+  }
   const m = modal(`<h3>${id ? 'Loyihani tahrirlash' : 'Yangi loyiha'}</h3><div class="m-sub">Fayl faqat to'lov tasdiqlangan talabaga ochiladi.</div>
     <form id="pf" autocomplete="off">
       <div class="field"><label class="lbl">Nomi</label><input class="inp" id="pfTitle" required maxlength="120" value="${esc(p.title || '')}"></div>
@@ -593,20 +606,41 @@ async function openProjectForm(id) {
   m.el.querySelector('#pf').onsubmit = async e => {
     e.preventDefault(); const btn = m.el.querySelector('#pfSave'); busy(btn, true, pickedFile ? 'Fayl yuklanmoqda' : 'Saqlanmoqda');
     try {
-      const g = k => m.el.querySelector('#' + k), pid = id || db.ref('projects').push().key, fUrl = g('pfUrl').value.trim();
-      const meta = { title: g('pfTitle').value.trim(), category: g('pfCat').value, price: Number(g('pfPrice').value), description: g('pfDesc').value.trim(), demoUrl: g('pfDemo').value.trim() || null, hidden: g('pfHide').checked, updatedAt: Date.now() };
-      const up = {};
-      if (!id) meta.createdAt = Date.now();
-      let hasFile = !!(fUrl || p.fileName || p.fileData);
+      const g = k => m.el.querySelector('#' + k), pid = id || uid('proj'), fUrl = g('pfUrl').value.trim();
+      let hasFile = !!(fUrl || p.fileName);
+      const row = {
+        id: pid,
+        title: g('pfTitle').value.trim(),
+        category: g('pfCat').value,
+        price: Number(g('pfPrice').value),
+        description: g('pfDesc').value.trim(),
+        demo_url: g('pfDemo').value.trim() || null,
+        hidden: g('pfHide').checked,
+        updated_at: Date.now(),
+        created_at: id ? (p.createdAt || Date.now()) : Date.now(),
+        file_name: p.fileName || null,
+        file_size: p.fileSize || null
+      };
+      if (pickedFile) {
+        row.file_name = pickedFile.name;
+        row.file_size = pickedFile.size;
+        hasFile = true;
+      }
+      row.has_file = hasFile;
+      const { error: pErr } = await sb.from('projects').upsert(row);
+      if (pErr) throw pErr;
+
+      const fileRow = { project_id: pid, url: fUrl || null };
       if (pickedFile) {
         const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error("Faylni o'qib bo'lmadi")); r.readAsDataURL(pickedFile); });
-        up['project_files/' + pid + '/data'] = data; up['project_files/' + pid + '/name'] = pickedFile.name;
-        meta.fileName = pickedFile.name; meta.fileSize = pickedFile.size; meta.fileData = null; hasFile = true;
+        fileRow.data = data;
+        fileRow.name = pickedFile.name;
       }
-      up['project_files/' + pid + '/url'] = fUrl || null; meta.fileUrl = null; meta.hasFile = hasFile;
-      Object.entries(meta).forEach(([k, v]) => up['projects/' + pid + '/' + k] = v);
-      await db.ref().update(up);
+      const { error: fErr } = await sb.from('project_files').upsert(fileRow);
+      if (fErr) throw fErr;
+
       toast(id ? 'Saqlandi ✅' : "Loyiha e'lon qilindi ✅", 'ok'); m.close();
+      await syncFromSupabase();
     } catch (err) { toast('Xato: ' + err.message, 'err'); busy(btn, false); }
   };
 }
@@ -624,20 +658,33 @@ function renderUsers() {
   const o = Object.entries(S.orders).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
   $('ordersList').innerHTML = o.length ? o.map(([k, x]) => `<div class="item"><div class="item-head"><div class="item-title">${esc(x.studentName)}</div><button class="btn btn-bad btn-sm" onclick="delOrder('${k}')" aria-label="O'chirish"><i class="fa-solid fa-trash"></i></button></div><div class="muted" style="font-size:12.5px"><i class="fa-brands fa-telegram"></i> ${esc(x.studentContact)}</div><div style="font-size:13px">${esc(x.topic)}</div></div>`).join('') : '<div class="empty" style="padding:14px"><i class="fa-regular fa-clipboard"></i>Zakazlar yo\'q</div>';
 }
-async function delOrder(k) { if (await confirmBox({ title: "Zakazni o'chirish", text: "Bu zakaz o'chiriladi.", ok: "O'chirish", danger: true })) db.ref('orders/' + k).remove(); }
+async function delOrder(k) {
+  if (!await confirmBox({ title: "Zakazni o'chirish", text: "Bu zakaz o'chiriladi.", ok: "O'chirish", danger: true })) return;
+  try { const { error } = await sb.from('orders').delete().eq('id', k); if (error) throw error; await syncFromSupabase(); }
+  catch (e) { toast('Xato: ' + e.message, 'err'); }
+}
 async function grantPro(dev, name, contact) {
   if (!await confirmBox({ title: 'PRO berish', text: `${name} uchun 30 kunlik AI PRO qo'lda beriladi.`, ok: 'Berish' })) return;
-  await db.ref('purchases').push({ deviceId: dev, studentName: name, studentContact: contact, isAiPremium: true, manual: true, paidAmount: 0, status: 'approved', createdAt: Date.now(), approvedAt: Date.now(), expiresAt: Date.now() + 30 * DAY });
-  toast('PRO berildi 👑', 'ok');
+  const now = Date.now();
+  const { error } = await sb.from('purchases').insert({
+    id: uid('pur'), device_id: dev, student_name: name, student_contact: contact,
+    is_ai_premium: true, manual: true, paid_amount: 0, status: 'approved',
+    created_at: now, approved_at: now, expires_at: now + 30 * DAY
+  });
+  if (error) return toast('Xato: ' + error.message, 'err');
+  toast('PRO berildi 👑', 'ok'); await syncFromSupabase();
 }
 function grantByCode() {
   const c = $('grantCode').value.trim(); if (!/^dev_[a-z0-9]{5,}$/i.test(c)) return toast("Qurilma kodi noto'g'ri", 'err');
-  grantPro(c, $('grantName').value.trim() || 'Qo\'lda', '—').then(() => { $('grantCode').value = ''; $('grantName').value = ''; });
+  grantPro(c, $('grantName').value.trim() || "Qo'lda", '—').then(() => { $('grantCode').value = ''; $('grantName').value = ''; });
 }
 async function revokePro(dev) {
-  if (!await confirmBox({ title: "PRO'ni olib qo'yish", text: "Foydalanuvchining barcha faol PRO obunalari tugatiladi.", ok: 'Olib qo\'yish', danger: true })) return;
-  const up = {}; P().filter(p => p.deviceId === dev && p.isAiPremium && p.status === 'approved').forEach(p => { up['purchases/' + p.id + '/status'] = 'revoked'; up['purchases/' + p.id + '/rejectReason'] = 'Admin tomonidan bekor qilindi'; });
-  await db.ref().update(up); toast('PRO olib qo\'yildi', 'warn');
+  if (!await confirmBox({ title: "PRO'ni olib qo'yish", text: "Foydalanuvchining barcha faol PRO obunalari tugatiladi.", ok: "Olib qo'yish", danger: true })) return;
+  const { error } = await sb.from('purchases')
+    .update({ status: 'revoked', reject_reason: 'Admin tomonidan bekor qilindi', rejected_at: Date.now() })
+    .eq('device_id', dev).eq('is_ai_premium', true).eq('status', 'approved');
+  if (error) return toast('Xato: ' + error.message, 'err');
+  toast("PRO olib qo'yildi", 'warn'); await syncFromSupabase();
 }
 
 /* ---- Sozlamalar ---- */
@@ -652,8 +699,18 @@ document.addEventListener('input', e => { if (['sFree', 'sPrice', 'sModel', 'sAn
 async function saveSettings(e) {
   e.preventDefault(); const btn = $('setBtn'); busy(btn, true, 'Saqlanmoqda');
   try {
-    await db.ref('settings').update({ free_limit: Number($('sFree').value), ai_price: Number($('sPrice').value), gemini_model: $('sModel').value.trim() || null, announcement: $('sAnn').value.trim() || null, bot_username: $('sBot').value.trim().replace(/^@/, '') || null, maintenance: $('sMaint').checked });
-    ['sFree', 'sPrice', 'sModel', 'sAnn', 'sBot'].forEach(i => delete $(i).dataset.dirty); toast('Sozlamalar saqlandi ✅', 'ok');
+    const rows = [
+      { key: 'free_limit', value: Number($('sFree').value) },
+      { key: 'ai_price', value: Number($('sPrice').value) },
+      { key: 'gemini_model', value: $('sModel').value.trim() || null },
+      { key: 'announcement', value: $('sAnn').value.trim() || null },
+      { key: 'bot_username', value: $('sBot').value.trim().replace(/^@/, '') || null },
+      { key: 'maintenance', value: $('sMaint').checked }
+    ];
+    const { error } = await sb.from('app_settings').upsert(rows);
+    if (error) throw error;
+    ['sFree', 'sPrice', 'sModel', 'sAnn', 'sBot'].forEach(i => delete $(i).dataset.dirty);
+    toast('Sozlamalar saqlandi ✅', 'ok'); await syncFromSupabase();
   } catch (err) { toast('Xato: ' + err.message, 'err'); }
   busy(btn, false);
 }
@@ -661,17 +718,25 @@ function fmtCard(i) { i.value = i.value.replace(/\D/g, '').slice(0, 16).replace(
 async function saveCard(e) {
   e.preventDefault(); const n = $('cNumber').value;
   if (n.replace(/\s/g, '').length !== 16) return toast("Karta raqami 16 ta raqam bo'lishi kerak", 'err');
-  try { await db.ref('settings/cards').push({ number: n, holder: $('cHolder').value.trim(), bank: $('cBank').value }); toast("Karta qo'shildi ✅", 'ok'); e.target.reset(); } catch (err) { toast('Xato: ' + err.message, 'err'); }
+  try {
+    const { error } = await sb.from('cards').insert({ id: uid('card'), number: n, holder: $('cHolder').value.trim(), bank: $('cBank').value });
+    if (error) throw error;
+    toast("Karta qo'shildi ✅", 'ok'); e.target.reset(); await syncFromSupabase();
+  } catch (err) { toast('Xato: ' + err.message, 'err'); }
 }
-async function delCard(k) { if (await confirmBox({ title: "Kartani o'chirish", text: "Karta talabalarga ko'rinmay qoladi.", ok: "O'chirish", danger: true })) db.ref('settings/cards/' + k).remove(); }
+async function delCard(k) {
+  if (!await confirmBox({ title: "Kartani o'chirish", text: "Karta talabalarga ko'rinmay qoladi.", ok: "O'chirish", danger: true })) return;
+  try { const { error } = await sb.from('cards').delete().eq('id', k); if (error) throw error; await syncFromSupabase(); }
+  catch (e) { toast('Xato: ' + e.message, 'err'); }
+}
 function exportCsv() {
   const rows = [['Sana', 'Ism', 'Kontakt', 'Mahsulot', "To'langan", 'Holat', 'Tasdiqlangan sana']].concat(P().map(p => [new Date(p.createdAt).toISOString(), p.studentName, p.studentContact, itemName(p), p.paidAmount, p.status, p.approvedAt ? new Date(p.approvedAt).toISOString() : '']));
-  const csv = '﻿' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
+  const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'toplovlar-' + dkey(Date.now()) + '.csv'; a.click();
 }
-/* ---- Ishga tushirish (barcha o'zgaruvchilar e'lon qilingandan keyin) ---- */
-if (AUTH_MODE === 'pin') { if (ls.get('adm_ok', '') === '1') showApp(); else showLogin(); }
-else auth.onAuthStateChanged(u => { if (u && u.email === ADMIN_EMAIL) showApp(); else { if (u) auth.signOut(); showLogin(); } });
+
+/* ---- Ishga tushirish ---- */
+if (ls.get('adm_ok', '') === '1') showApp(); else showLogin();
 window.addEventListener('hashchange', () => started && go(location.hash.slice(1)));
 </script>
 </body>
