@@ -8,6 +8,7 @@
 <title>EduProjects · Admin</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
@@ -136,6 +137,7 @@ tr:last-child td{border-bottom:0}
 .modal .m-sub{color:var(--muted);font-size:13px;margin-bottom:16px}
 .modal .m-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 .field{margin-bottom:13px}
+.zip-box{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:8px;max-height:140px;overflow-y:auto;font-size:12px}
 #toasts{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;flex-direction:column;gap:8px;width:min(92vw,360px)}
 .toast{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:11px 14px;font-size:13px;box-shadow:var(--shadow);animation:fade .2s ease}
 .toast.ok{border-left-color:var(--ok)}.toast.err{border-left-color:var(--bad)}.toast.warn{border-left-color:var(--warn)}
@@ -510,25 +512,89 @@ async function delProject(id) {
   if (!await confirmBox({ title: "Loyihani o'chirish", text: `«${S.projects[id]?.title}» va uning fayli butunlay o'chiriladi. Bu amalni qaytarib bo'lmaydi.`, ok: "O'chirish", danger: true })) return;
   try { await db.ref().update({ ['projects/' + id]: null, ['project_files/' + id]: null }); toast("O'chirildi", 'ok'); } catch (e) { toast('Xato: ' + e.message, 'err'); }
 }
-let pickedFile = null;
+let pickedFile = null, zipEntries = [];
 const CATS = ['Mustaqil ish', 'Kurs ishi', 'Referat', 'Taqdimot', 'Veb-sayt', 'Boshqa'];
+function titleFromFileName(name) {
+  const base = name.split('/').pop().replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return base ? base.charAt(0).toUpperCase() + base.slice(1) : name;
+}
+function mimeFromName(name) {
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  const map = {
+    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    doc: 'application/msword',
+    pdf: 'application/pdf',
+    pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    ppt: 'application/vnd.ms-powerpoint',
+    xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    txt: 'text/plain;charset=utf-8',
+    zip: 'application/zip',
+    rar: 'application/x-rar-compressed'
+  };
+  return map[ext] || 'application/octet-stream';
+}
+function blobToDataUrl(blob) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = () => rej(new Error("Faylni o'qib bo'lmadi"));
+    r.readAsDataURL(blob);
+  });
+}
 async function openProjectForm(id) {
-  const p = id ? S.projects[id] : {}; pickedFile = null;
+  const p = id ? S.projects[id] : {}; pickedFile = null; zipEntries = [];
   let url = ''; if (id) { try { url = (await db.ref('project_files/' + id + '/url').once('value')).val() || p.fileUrl || ''; } catch (e) {} }
-  const m = modal(`<h3>${id ? 'Loyihani tahrirlash' : 'Yangi loyiha'}</h3><div class="m-sub">Fayl faqat to'lov tasdiqlangan talabaga ochiladi.</div>
+  const m = modal(`<h3>${id ? 'Loyihani tahrirlash' : 'Yangi loyiha'}</h3><div class="m-sub">Fayl faqat to'lov tasdiqlangan talabaga ochiladi. ZIP tanlansa, ichidagi fayllar alohida mavzu bo'lib yuklanadi.</div>
     <form id="pf" autocomplete="off">
-      <div class="field"><label class="lbl">Nomi</label><input class="inp" id="pfTitle" required maxlength="120" value="${esc(p.title || '')}"></div>
+      <div class="field"><label class="lbl">Nomi (ZIP bo'lsa ixtiyoriy — fayl nomidan olinadi)</label><input class="inp" id="pfTitle" maxlength="120" value="${esc(p.title || '')}"></div>
       <div class="grid g2"><div class="field"><label class="lbl">Turi</label><select class="inp" id="pfCat">${CATS.map(c => `<option ${c === p.category ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
       <div class="field"><label class="lbl">Narxi (UZS)</label><input class="inp" id="pfPrice" type="number" min="0" step="1000" required value="${p.price ?? ''}"></div></div>
       <div class="field"><label class="lbl">Tavsif</label><textarea class="inp" id="pfDesc" maxlength="600">${esc(p.description || '')}</textarea></div>
-      <div class="field"><label class="lbl">Fayl (.zip, .docx, .pdf, .pptx, .rar · maks ${MAX_FILE_MB} MB)</label>
-        <div class="drop" id="pfDrop"><i class="fa-solid fa-cloud-arrow-up" style="font-size:22px;color:var(--accent)"></i><div id="pfFileTxt" style="margin-top:6px;font-weight:600;font-size:13px">${p.fileName ? 'Joriy fayl: ' + esc(p.fileName) + ' (almashtirish uchun tanlang)' : 'Tanlang, tashlang yoki Ctrl+V bosing'}</div><input type="file" id="pfFile"></div></div>
+      <div class="field"><label class="lbl">Fayl yoki ZIP (.zip, .docx, .pdf, .pptx, .rar · maks ${MAX_FILE_MB} MB)</label>
+        <div class="drop" id="pfDrop"><i class="fa-solid fa-cloud-arrow-up" style="font-size:22px;color:var(--accent)"></i><div id="pfFileTxt" style="margin-top:6px;font-weight:600;font-size:13px">${p.fileName ? 'Joriy fayl: ' + esc(p.fileName) + ' (almashtirish uchun tanlang)' : 'Tanlang, tashlang yoki Ctrl+V bosing'}</div><input type="file" id="pfFile"></div>
+        <div id="zipWrap" class="hidden">
+          <label class="switch" style="margin-top:10px"><input type="checkbox" id="pfUnpackZip" checked> ZIP ichidagi fayllarni alohida loyiha qilib chiqarish</label>
+          <div id="zipList" class="zip-box"></div>
+        </div>
+      </div>
       <div class="field"><label class="lbl">Yoki fayl havolasi (Google Drive / Telegram)</label><input class="inp" id="pfUrl" type="url" placeholder="https://" value="${esc(url)}"></div>
       <div class="field"><label class="lbl">Demo havola (ixtiyoriy)</label><input class="inp" id="pfDemo" type="url" placeholder="https://" value="${esc(p.demoUrl || '')}"></div>
       <label class="switch"><input type="checkbox" id="pfHide" ${p.hidden ? 'checked' : ''}> Katalogda yashirish</label>
       <div class="m-foot"><button type="button" class="btn btn-ghost" id="pfCancel">Bekor qilish</button><button type="submit" class="btn btn-primary" id="pfSave"><i class="fa-solid fa-floppy-disk"></i> Saqlash</button></div>
     </form>`, { onClose: () => document.removeEventListener('paste', onPaste) });
-  const pick = f => { if (!f) return; if (f.size > MAX_FILE_MB * 1048576) return toast(`Fayl katta (maks ${MAX_FILE_MB} MB). Havola ishlating.`, 'err'); pickedFile = f; m.el.querySelector('#pfFileTxt').innerHTML = `<span style="color:var(--ok)"><i class="fa-solid fa-circle-check"></i> ${esc(f.name)}</span> · ${(f.size / 1048576).toFixed(2)} MB`; };
+
+  const zipWrap = m.el.querySelector('#zipWrap');
+  const zipList = m.el.querySelector('#zipList');
+  const unpackChk = m.el.querySelector('#pfUnpackZip');
+  const titleInp = m.el.querySelector('#pfTitle');
+
+  const pick = async f => {
+    if (!f) return;
+    if (f.size > MAX_FILE_MB * 1048576) return toast(`Fayl katta (maks ${MAX_FILE_MB} MB). Havola ishlating.`, 'err');
+    pickedFile = f; zipEntries = []; zipWrap.classList.add('hidden');
+    m.el.querySelector('#pfFileTxt').innerHTML = `<span style="color:var(--ok)"><i class="fa-solid fa-circle-check"></i> ${esc(f.name)}</span> · ${(f.size / 1048576).toFixed(2)} MB`;
+    if (!id && /\.zip$/i.test(f.name) && window.JSZip) {
+      try {
+        const zip = await JSZip.loadAsync(f);
+        const entries = [];
+        for (const [path, entry] of Object.entries(zip.files)) {
+          if (entry.dir) continue;
+          const base = path.split('/').pop();
+          if (!base || base.startsWith('._') || base === '.DS_Store' || /__MACOSX\//.test(path)) continue;
+          const blob = await entry.async('blob');
+          entries.push({ path, name: base, title: titleFromFileName(base), blob, size: blob.size });
+        }
+        if (entries.length) {
+          zipEntries = entries;
+          unpackChk.checked = true;
+          zipWrap.classList.remove('hidden');
+          zipList.innerHTML = entries.map((e, i) => `<div><b>${i + 1}.</b> ${esc(e.title)} <span class="muted">(${esc(e.name)} · ${(e.size / 1024).toFixed(0)} KB)</span></div>`).join('');
+          toast(`ZIP ichidan ${entries.length} ta fayl topildi`, 'ok');
+        }
+      } catch (e) { toast("ZIP o'qilmadi, bitta fayl sifatida yuklanadi", 'warn'); }
+    }
+  };
+
   const onPaste = e => { const f = [...(e.clipboardData?.files || [])][0]; if (f) pick(f); };
   document.addEventListener('paste', onPaste);
   const drop = m.el.querySelector('#pfDrop');
@@ -537,17 +603,67 @@ async function openProjectForm(id) {
   ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
   drop.addEventListener('drop', e => pick(e.dataTransfer.files[0]));
   m.el.querySelector('#pfCancel').onclick = m.close;
+
   m.el.querySelector('#pf').onsubmit = async e => {
-    e.preventDefault(); const btn = m.el.querySelector('#pfSave'); busy(btn, true, pickedFile ? 'Fayl yuklanmoqda' : 'Saqlanmoqda');
+    e.preventDefault();
+    const g = k => m.el.querySelector('#' + k);
+    const btn = g('pfSave');
+    const isBatchZip = !id && zipEntries.length > 0 && unpackChk.checked;
+    const rawTitle = g('pfTitle').value.trim();
+    if (!isBatchZip && !rawTitle) return toast('Loyiha nomini kiriting', 'err');
+
+    busy(btn, true, isBatchZip ? `${zipEntries.length} ta loyiha yuklanmoqda` : (pickedFile ? 'Fayl yuklanmoqda' : 'Saqlanmoqda'));
     try {
-      const g = k => m.el.querySelector('#' + k), pid = id || db.ref('projects').push().key, fUrl = g('pfUrl').value.trim();
-      const meta = { title: g('pfTitle').value.trim(), category: g('pfCat').value, price: Number(g('pfPrice').value), description: g('pfDesc').value.trim(), demoUrl: g('pfDemo').value.trim() || null, hidden: g('pfHide').checked, updatedAt: Date.now() };
+      const cat = g('pfCat').value;
+      const price = Number(g('pfPrice').value);
+      const desc = g('pfDesc').value.trim();
+      const demoUrl = g('pfDemo').value.trim() || null;
+      const hidden = g('pfHide').checked;
+      const fUrl = g('pfUrl').value.trim();
+
+      if (isBatchZip) {
+        let added = 0;
+        for (const item of zipEntries) {
+          const pid = db.ref('projects').push().key;
+          const dataUrl = await blobToDataUrl(new Blob([item.blob], { type: mimeFromName(item.name) }));
+          const now = Date.now() + added;
+          const up = {
+            ['project_files/' + pid + '/data']: dataUrl,
+            ['project_files/' + pid + '/name']: item.name,
+            ['project_files/' + pid + '/url']: null
+          };
+          const meta = {
+            title: rawTitle ? `${rawTitle} — ${item.title}` : item.title,
+            category: cat,
+            price,
+            description: desc,
+            demoUrl,
+            hidden,
+            fileName: item.name,
+            fileSize: item.size,
+            hasFile: true,
+            createdAt: now,
+            updatedAt: now
+          };
+          Object.entries(meta).forEach(([k, v]) => up['projects/' + pid + '/' + k] = v);
+          await db.ref().update(up);
+          added++;
+          btn.innerHTML = `<span class="spin"></span> ${added}/${zipEntries.length} yuklandi`;
+        }
+        toast(`${added} ta loyiha alohida qo'shildi ✅`, 'ok');
+        m.close();
+        return;
+      }
+
+      const pid = id || db.ref('projects').push().key;
+      const meta = { title: rawTitle, category: cat, price, description: desc, demoUrl, hidden, updatedAt: Date.now() };
       const up = {};
       if (!id) meta.createdAt = Date.now();
       let hasFile = !!(fUrl || p.fileName || p.fileData);
       if (pickedFile) {
-        const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error("Faylni o'qib bo'lmadi")); r.readAsDataURL(pickedFile); });
-        up['project_files/' + pid + '/data'] = data; up['project_files/' + pid + '/name'] = pickedFile.name;
+        const data = await blobToDataUrl(pickedFile);
+        up['project_files/' + pid + '/data'] = data;
+        up['project_files/' + pid + '/name'] = pickedFile.name;
         meta.fileName = pickedFile.name; meta.fileSize = pickedFile.size; meta.fileData = null; hasFile = true;
       }
       up['project_files/' + pid + '/url'] = fUrl || null; meta.fileUrl = null; meta.hasFile = hasFile;
