@@ -26,17 +26,18 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:co
 .nav button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;text-align:left;font-weight:700;font-size:13px;color:var(--muted)}.nav button.on,.nav button:hover{background:var(--accent-soft);color:var(--accent)}.nav .badge{margin-left:auto;background:var(--warn-soft);color:var(--warn);font-size:11px;padding:1px 7px;border-radius:999px}
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-bottom:16px}.kpi{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:15px}.kpi small{color:var(--muted);font-size:12px;font-weight:700;display:block}.kpi b{font-size:21px;font-weight:800;margin-top:4px;display:block}
-.inp{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;outline:none}.lbl{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}.field{margin-bottom:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.inp{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;outline:none}.lbl{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:5px}.field{margin-bottom:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:12px;font-weight:700;font-size:12.5px;text-decoration:none}.btn-primary{background:linear-gradient(135deg,#4f46e5,#8b5cf6);color:#fff}.btn-ok{background:var(--ok);color:#06281d}.btn-bad{background:var(--bad-soft);color:var(--bad)}.btn-ghost{background:var(--surface2);border:1px solid var(--border)}.btn-sm{padding:6px 10px;font-size:12px;border-radius:10px}
 .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}th{color:var(--muted);font-size:11.5px;text-transform:uppercase}
 .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800}.tag-ok{background:var(--ok-soft);color:var(--ok)}.tag-warn{background:var(--warn-soft);color:var(--warn)}.tag-bad{background:var(--bad-soft);color:var(--bad)}.thumb{width:68px;height:40px;object-fit:cover;border-radius:8px}
+.card-item{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
 .chat-box{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--surface2);border-radius:14px;border:1px solid var(--border);margin-bottom:10px}
 .msg{padding:9px 12px;border-radius:14px;max-width:85%;font-size:13px}.msg.admin{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}.msg.user{align-self:flex-start;background:var(--surface);border:1px solid var(--border);border-bottom-left-radius:4px}.msg small{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;opacity:.78;margin-top:3px}
 .login-wrap{min-height:80vh;display:grid;place-items:center;padding:18px}.login-card{width:100%;max-width:410px;background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:26px}
-.overlay{position:fixed;inset:0;background:rgba(4,7,15,.74);backdrop-filter:blur(6px);z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}.modal{background:var(--surface);border:1px solid var(--border);border-radius:22px;width:100%;max-width:660px;max-height:92vh;overflow-y:auto;padding:22px}
+.overlay{position:fixed;inset:0;background:rgba(4,7,15,.74);backdrop-filter:blur(6px);z-index:90;display:flex;align-items:center;justify-content:center;padding:14px}.modal{background:var(--surface);border:1px solid var(--border);border-radius:22px;width:100%;max-width:680px;max-height:92vh;overflow-y:auto;padding:22px}
 #toasts{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;flex-direction:column;gap:8px;width:min(92vw,340px)}.toast{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:11px 14px;font-size:13px}
 .switch{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;margin-bottom:12px}.switch input{width:18px;height:18px;accent-color:var(--accent)}
-@media(max-width:900px){.shell{grid-template-columns:1fr}.nav{position:static;flex-direction:row;overflow-x:auto}.grid2{grid-template-columns:1fr}}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.nav{position:static;flex-direction:row;overflow-x:auto}.grid2,.grid3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -55,6 +56,7 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:co
       <div class="brand"><div class="logo"><i class="fa-solid fa-shield-halved"></i></div><div><b>EduProjects PRO · Admin</b><div id="admEmailLbl" style="font-size:11.5px;color:var(--muted)"></div></div></div>
       <div class="h-actions">
         <a class="pill" href="https://t.me/abdulloh_20070804" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> @abdulloh_20070804</a>
+        <button class="pill" onclick="exportBackup()"><i class="fa-solid fa-download"></i> JSON</button>
         <button class="pill" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i></button>
         <a class="pill" href="/index.html">Sayt</a>
         <button class="pill" onclick="auth.signOut()">Chiqish</button>
@@ -69,16 +71,87 @@ header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:co
       <button data-tab="orders"><i class="fa-solid fa-paper-plane"></i> Zakazlar <span class="badge" id="ordBadge">0</span></button>
       <button data-tab="users"><i class="fa-solid fa-users"></i> Talabalar <span class="badge" id="usersBadge">0</span></button>
       <button data-tab="support"><i class="fa-solid fa-headset"></i> Support <span class="badge" id="supBadge">0</span></button>
+      <button data-tab="forum"><i class="fa-solid fa-comments"></i> Forum</button>
       <button data-tab="settings"><i class="fa-solid fa-sliders"></i> Sozlamalar</button>
     </aside>
     <main>
-      <section id="tab-dash"><div class="kpi-grid"><div class="kpi"><small>Tushum</small><b id="kRev">0 UZS</b></div><div class="kpi"><small>Cheklar</small><b id="kPend">0</b></div><div class="kpi"><small>Loyihalar</small><b id="kProj">0</b></div><div class="kpi"><small>Talabalar</small><b id="kUsers">0</b></div></div><div class="panel"><canvas id="revChart" height="190" style="width:100%"></canvas></div></section>
-      <section id="tab-projects" class="hidden"><div class="panel"><div style="display:flex;justify-content:space-between;margin-bottom:12px;gap:10px;flex-wrap:wrap"><input class="inp" id="pSearch" style="max-width:300px" placeholder="Qidirish..." oninput="renderProjects()"><button class="btn btn-primary" onclick="openProjectModal()">+ Yangi loyiha</button></div><div class="table-wrap"><table><thead><tr><th>Muqova</th><th>Nomi</th><th>Kurs/Format</th><th>Narx</th><th>Holat</th><th>Amal</th></tr></thead><tbody id="projTbody"></tbody></table></div></div></section>
-      <section id="tab-purchases" class="hidden"><div class="panel"><div class="table-wrap"><table><thead><tr><th>Talaba</th><th>Mahsulot</th><th>Summa</th><th>Chek</th><th>Holat</th><th>Amal</th></tr></thead><tbody id="payTbody"></tbody></table></div></div></section>
-      <section id="tab-orders" class="hidden"><div class="panel"><div class="table-wrap"><table><thead><tr><th>Talaba</th><th>Aloqa</th><th>Mavzu</th><th>Sana</th><th>Chat</th></tr></thead><tbody id="ordTbody"></tbody></table></div></div></section>
-      <section id="tab-users" class="hidden"><div class="panel"><div class="table-wrap"><table><thead><tr><th>Rasm</th><th>Ism</th><th>Aloqa</th><th>Kurs</th><th>Chat</th></tr></thead><tbody id="usersTbody"></tbody></table></div></div></section>
-      <section id="tab-support" class="hidden"><div class="panel"><div class="table-wrap"><table><thead><tr><th>Talaba</th><th>Aloqa</th><th>Murojaat</th><th>Holat</th><th>Chat</th></tr></thead><tbody id="supTbody"></tbody></table></div></div></section>
-      <section id="tab-settings" class="hidden"><div class="panel"><div class="grid2"><div class="field"><label class="lbl">E'lon</label><input class="inp" id="sAnn"></div><div class="field"><label class="lbl">Telegram</label><input class="inp" id="sTg" value="@abdulloh_20070804"></div><div class="field"><label class="lbl">AI PRO (UZS)</label><input class="inp" id="sAiPrice" type="number"></div><div class="field"><label class="lbl">Admin UID</label><input class="inp" id="sAdminUids"></div></div><label class="switch"><input type="checkbox" id="sMaint"> Maintenance</label><button class="btn btn-primary" onclick="saveSettings()">Saqlash</button></div></section>
+      <section id="tab-dash">
+        <div class="kpi-grid">
+          <div class="kpi"><small>Tasdiqlangan tushum</small><b id="kRev">0 UZS</b></div>
+          <div class="kpi"><small>Kutilayotgan cheklar</small><b id="kPend">0</b></div>
+          <div class="kpi"><small>Loyihalar</small><b id="kProj">0</b></div>
+          <div class="kpi"><small>Talabalar</small><b id="kUsers">0</b></div>
+        </div>
+        <div class="panel"><h3 style="margin-bottom:10px;font-size:13px;color:var(--muted)">Oxirgi 7 kunlik tushum</h3><canvas id="revChart" height="190" style="width:100%"></canvas></div>
+      </section>
+
+      <section id="tab-projects" class="hidden">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px;gap:10px;flex-wrap:wrap">
+            <input class="inp" id="pSearch" style="max-width:300px" placeholder="Qidirish..." oninput="renderProjects()">
+            <button class="btn btn-primary" onclick="openProjectModal()">+ Yangi loyiha</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Muqova</th><th>Nomi</th><th>Kurs/Format</th><th>Narx</th><th>Holat</th><th>Amal</th></tr></thead><tbody id="projTbody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="tab-purchases" class="hidden">
+        <div class="panel">
+          <div class="table-wrap"><table><thead><tr><th>Talaba</th><th>Mahsulot</th><th>Summa</th><th>Chek</th><th>Holat</th><th>Amal</th></tr></thead><tbody id="payTbody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="tab-orders" class="hidden">
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Talaba</th><th>Aloqa</th><th>Mavzu</th><th>Sana</th><th>Chat</th></tr></thead><tbody id="ordTbody"></tbody></table></div></div>
+      </section>
+
+      <section id="tab-users" class="hidden">
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Rasm</th><th>Ism</th><th>Aloqa</th><th>Kurs</th><th>Chat</th></tr></thead><tbody id="usersTbody"></tbody></table></div></div>
+      </section>
+
+      <section id="tab-support" class="hidden">
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Talaba</th><th>Aloqa</th><th>Murojaat</th><th>Holat</th><th>Chat</th></tr></thead><tbody id="supTbody"></tbody></table></div></div>
+      </section>
+
+      <section id="tab-forum" class="hidden">
+        <div class="panel"><h3 style="margin-bottom:10px">Talabalar chati moderatsiyasi</h3><div class="table-wrap"><table><thead><tr><th>Talaba</th><th>Kurs</th><th>Xabar</th><th>Sana</th><th>Amal</th></tr></thead><tbody id="forumTbody"></tbody></table></div></div>
+      </section>
+
+      <section id="tab-settings" class="hidden">
+        <div class="panel">
+          <h3 style="margin-bottom:12px">Tizim va Kunlik Premium sozlamalari</h3>
+          <div class="grid2">
+            <div class="field"><label class="lbl">E'lon (Banner)</label><input class="inp" id="sAnn"></div>
+            <div class="field"><label class="lbl">Telegram Support</label><input class="inp" id="sTg" value="@abdulloh_20070804"></div>
+            <div class="field"><label class="lbl">AI PRO bazaviy narx (UZS)</label><input class="inp" id="sAiPrice" type="number" min="1000"></div>
+            <div class="field"><label class="lbl">Admin UID (vergul bilan)</label><input class="inp" id="sAdminUids"></div>
+          </div>
+          <label class="switch"><input type="checkbox" id="sMaint"> Texnik ishlar (Maintenance)</label>
+          <button class="btn btn-primary" onclick="saveSettings()">Sozlamalarni saqlash</button>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom:12px">💳 Plastik kartalar (To'lov oynasida ko'rinadi)</h3>
+          <form id="cardForm" class="grid3" style="margin-bottom:12px">
+            <input class="inp" id="cBank" placeholder="Bank / Turi (Uzcard, Humo)" required>
+            <input class="inp mono" id="cNum" placeholder="8600 0000 0000 0000" required>
+            <input class="inp" id="cHolder" placeholder="Karta egasi (F.I.SH)" required>
+            <button class="btn btn-ok" type="submit" style="grid-column:1/-1">+ Karta qo'shish</button>
+          </form>
+          <div id="cardsList"></div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom:12px">🎟 Promo-kodlar</h3>
+          <form id="promoForm" class="grid3" style="margin-bottom:12px">
+            <input class="inp mono" id="prCode" placeholder="KOD (masalan: SALE20)" required>
+            <select class="inp" id="prType"><option value="percent">Foiz (%)</option><option value="fixed">Summa (UZS)</option></select>
+            <input class="inp" id="prVal" type="number" min="1" placeholder="Qiymat" required>
+            <button class="btn btn-primary" type="submit" style="grid-column:1/-1">+ Promo-kod qo'shish</button>
+          </form>
+          <div id="promosList"></div>
+        </div>
+      </section>
     </main>
   </div>
 </div>
@@ -91,18 +164,103 @@ const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g
 const toast=(m,t='')=>{const e=document.createElement('div');e.className='toast '+t;e.textContent=m;$('toasts').appendChild(e);setTimeout(()=>e.remove(),3200);};
 const toggleTheme=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('adm_theme',n);};
 const modal=h=>{const o=document.createElement('div');o.className='overlay';o.innerHTML=`<div class="modal">${h}</div>`;const close=()=>o.remove();o.addEventListener('mousedown',e=>{if(e.target===o)close();});document.body.appendChild(o);return{el:o.firstChild,close};};
-const S={projects:{},purchases:{},orders:{},profiles:{},support:{},messages:{},settings:{}};
+const S={projects:{},purchases:{},orders:{},profiles:{},support:{},messages:{},forum:{},settings:{},cards:{},promos:{}};
 let started=false;
+
 $('loginForm').onsubmit=async e=>{e.preventDefault();try{await auth.signInWithEmailAndPassword($('admEmail').value.trim(),$('admPass').value);}catch(err){$('loginErr').textContent=err.message;}};
-auth.onAuthStateChanged(u=>{if(!u){$('loginScreen').classList.remove('hidden');$('appScreen').classList.add('hidden');return;}$('loginScreen').classList.add('hidden');$('appScreen').classList.remove('hidden');$('admEmailLbl').textContent=`${u.email} · ${u.uid.slice(0,8)}`;if(!started){started=true;db.ref('projects').on('value',s=>{S.projects=s.val()||{};renderDash();renderProjects();});db.ref('purchases').on('value',s=>{S.purchases=s.val()||{};renderDash();renderPurchases();});db.ref('orders').on('value',s=>{S.orders=s.val()||{};renderDash();renderOrders();});db.ref('profiles').on('value',s=>{S.profiles=s.val()||{};renderDash();renderUsers();});db.ref('support').on('value',s=>{S.support=s.val()||{};renderDash();renderSupport();});db.ref('messages').on('value',s=>{S.messages=s.val()||{};if(window.__refreshAdmChat)window.__refreshAdmChat();});db.ref('settings').on('value',s=>{S.settings=s.val()||{};$('sAnn').value=S.settings.announcement||'';$('sTg').value=S.settings.tg_support||'@abdulloh_20070804';$('sAiPrice').value=S.settings.ai_price||25000;$('sAdminUids').value=(S.settings.admin_uids||[]).join(',');$('sMaint').checked=!!S.settings.maintenance;});}});
-document.querySelectorAll('#admNav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#admNav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));$('tab-'+b.dataset.tab).classList.remove('hidden');if(b.dataset.tab==='dash')drawChart();});
-function renderDash(){const buys=Object.values(S.purchases);$('kRev').textContent=fmt(buys.filter(p=>p.status==='approved').reduce((a,b)=>a+Number(b.paidAmount||0),0))+' UZS';const pend=buys.filter(p=>p.status==='pending').length;$('kPend').textContent=pend;$('pendBadge').textContent=pend;$('kProj').textContent=Object.keys(S.projects).length;const uc=Object.keys(S.profiles).length;$('kUsers').textContent=uc;$('usersBadge').textContent=uc;$('ordBadge').textContent=Object.keys(S.orders).length;$('supBadge').textContent=Object.values(S.support).filter(x=>x.status!=='closed').length;drawChart();}
-function drawChart(){const c=$('revChart');if(!c)return;const ctx=c.getContext('2d');c.width=c.clientWidth||700;c.height=190;const now=new Date();now.setHours(0,0,0,0);const days=Array.from({length:7},(_,i)=>{const s=now.getTime()-(6-i)*864e5,e=s+864e5;return{label:new Date(s).toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'}),sum:Object.values(S.purchases).filter(p=>p.status==='approved'&&(p.createdAt||0)>=s&&(p.createdAt||0)<e).reduce((a,b)=>a+Number(b.paidAmount||0),0)};});const max=Math.max(1,...days.map(d=>d.sum));ctx.clearRect(0,0,c.width,c.height);const bw=(c.width-40)/7;days.forEach((d,i)=>{const h=Math.round((d.sum/max)*125),x=24+i*bw,y=152-h;ctx.fillStyle='#818cf8';ctx.beginPath();ctx.roundRect(x,y,Math.max(16,bw-18),h,6);ctx.fill();ctx.fillStyle='#94a3b8';ctx.font='11px system-ui';ctx.fillText(d.label,x,174);});}
-function openProjectModal(pid=null){const p=pid?{id:pid,...S.projects[pid]}:{title:'',category:'Dasturlash',course:'2-kurs',format:'ZIP',price:15000,description:'',hidden:false};const m=modal(`<h3>${pid?'Tahrirlash':'Yangi loyiha'}</h3><form id="pf"><div class="field"><label class="lbl">Nomi</label><input class="inp" id="pTitle" value="${esc(p.title)}" required></div><div class="grid2"><div class="field"><label class="lbl">Kategoriya</label><input class="inp" id="pCat" value="${esc(p.category)}" required></div><div class="field"><label class="lbl">Narx</label><input class="inp" id="pPrice" type="number" value="${Number(p.price||0)}" required></div><div class="field"><label class="lbl">Kurs</label><select class="inp" id="pCourse">${['1-kurs','2-kurs','3-kurs','4-kurs'].map(x=>`<option ${p.course===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label class="lbl">Format</label><select class="inp" id="pFmt">${['DOCX','PPTX','PDF','ZIP'].map(x=>`<option ${p.format===x?'selected':''}>${x}</option>`).join('')}</select></div></div><div class="field"><label class="lbl">Fayl URL</label><input class="inp" id="pFileUrl" placeholder="https://..."></div><button class="btn btn-primary" style="width:100%" type="submit">Saqlash</button></form>`);m.el.querySelector('#pf').onsubmit=async e=>{e.preventDefault();const id=pid||db.ref('projects').push().key;const updates={['projects/'+id]:{title:m.el.querySelector('#pTitle').value.trim(),category:m.el.querySelector('#pCat').value.trim(),price:Number(m.el.querySelector('#pPrice').value),course:m.el.querySelector('#pCourse').value,format:m.el.querySelector('#pFmt').value,createdAt:p.createdAt||Date.now()}};const fu=m.el.querySelector('#pFileUrl').value.trim();if(fu)updates['project_files/'+id]={url:fu,updatedAt:Date.now()};await db.ref().update(updates);toast('Saqlandi ✅','ok');m.close();};}
-function renderProjects(){const q=($('pSearch').value||'').toLowerCase();$('projTbody').innerHTML=Object.entries(S.projects).filter(([,v])=>`${v.title} ${v.category}`.toLowerCase().includes(q)).map(([id,p])=>`<tr><td>${p.coverData?`<img class="thumb" src="${esc(p.coverData)}">`:'—'}</td><td><b>${esc(p.title)}</b></td><td>${esc(p.course||'')} · ${esc(p.format||'')}</td><td class="mono">${fmt(p.price)}</td><td><span class="tag tag-ok">Active</span></td><td><button class="btn btn-ghost btn-sm" onclick="openProjectModal('${id}')">✎</button> <button class="btn btn-bad btn-sm" onclick="db.ref('projects/${id}').remove()">✕</button></td></tr>`).join('');}
-function renderPurchases(){$('payTbody').innerHTML=Object.entries(S.purchases).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)).map(([id,p])=>`<tr><td><b>${esc(p.studentName)}</b><div style="font-size:11.5px;color:var(--muted)">${esc(p.studentContact)}</div></td><td>${esc(p.isAiPremium?'👑 AI PRO':(S.projects[p.projectId]?.title||p.projectId))}</td><td class="mono">${fmt(p.paidAmount)}</td><td><button class="btn btn-ghost btn-sm" onclick="viewReceipt('${id}')">Chek</button></td><td><span class="tag ${p.status==='approved'?'tag-ok':'tag-warn'}">${esc(p.status)}</span></td><td><button class="btn btn-ok btn-sm" onclick="setPay('${id}','approved')">✓</button> <button class="btn btn-bad btn-sm" onclick="setPay('${id}','rejected')">✕</button></td></tr>`).join('');}
+auth.onAuthStateChanged(u=>{
+  if(!u){$('loginScreen').classList.remove('hidden');$('appScreen').classList.add('hidden');return;}
+  $('loginScreen').classList.add('hidden');$('appScreen').classList.remove('hidden');
+  $('admEmailLbl').textContent=`${u.email} · ${u.uid.slice(0,8)}`;
+  if(!started){
+    started=true;
+    db.ref('projects').on('value',s=>{S.projects=s.val()||{};renderDash();renderProjects();});
+    db.ref('purchases').on('value',s=>{S.purchases=s.val()||{};renderDash();renderPurchases();});
+    db.ref('orders').on('value',s=>{S.orders=s.val()||{};renderDash();renderOrders();});
+    db.ref('profiles').on('value',s=>{S.profiles=s.val()||{};renderDash();renderUsers();});
+    db.ref('support').on('value',s=>{S.support=s.val()||{};renderDash();renderSupport();});
+    db.ref('forum_messages').on('value',s=>{S.forum=s.val()||{};renderForum();});
+    db.ref('messages').on('value',s=>{S.messages=s.val()||{};if(window.__refreshAdmChat)window.__refreshAdmChat();});
+    db.ref('settings').on('value',s=>{
+      S.settings=s.val()||{};
+      S.cards=S.settings.cards||{};
+      S.promos=S.settings.promos||{};
+      $('sAnn').value=S.settings.announcement||'';
+      $('sTg').value=S.settings.tg_support||'@abdulloh_20070804';
+      $('sAiPrice').value=S.settings.ai_price||25000;
+      $('sAdminUids').value=(S.settings.admin_uids||[]).join(',');
+      $('sMaint').checked=!!S.settings.maintenance;
+      renderCards(); renderPromos();
+    });
+  }
+});
+
+document.querySelectorAll('#admNav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#admNav button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));
+  $('tab-'+b.dataset.tab).classList.remove('hidden');
+  if(b.dataset.tab==='dash')drawChart();
+});
+
+function exportBackup(){
+  const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),projects:S.projects,purchases:S.purchases,orders:S.orders,settings:S.settings},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='eduprojects-backup.json';a.click();
+}
+
+function renderDash(){
+  const buys=Object.values(S.purchases);
+  $('kRev').textContent=fmt(buys.filter(p=>p.status==='approved').reduce((a,b)=>a+Number(b.paidAmount||0),0))+' UZS';
+  const pend=buys.filter(p=>p.status==='pending').length;
+  $('kPend').textContent=pend;$('pendBadge').textContent=pend;
+  $('kProj').textContent=Object.keys(S.projects).length;
+  const uc=Object.keys(S.profiles).length;
+  $('kUsers').textContent=uc;$('usersBadge').textContent=uc;
+  $('ordBadge').textContent=Object.keys(S.orders).length;
+  $('supBadge').textContent=Object.values(S.support).filter(x=>x.status!=='closed').length;
+  drawChart();
+}
+function drawChart(){
+  const c=$('revChart');if(!c)return;const ctx=c.getContext('2d');c.width=c.clientWidth||700;c.height=190;
+  const now=new Date();now.setHours(0,0,0,0);
+  const days=Array.from({length:7},(_,i)=>{const s=now.getTime()-(6-i)*864e5,e=s+864e5;return{label:new Date(s).toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'}),sum:Object.values(S.purchases).filter(p=>p.status==='approved'&&(p.createdAt||0)>=s&&(p.createdAt||0)<e).reduce((a,b)=>a+Number(b.paidAmount||0),0)};});
+  const max=Math.max(1,...days.map(d=>d.sum));ctx.clearRect(0,0,c.width,c.height);
+  const bw=(c.width-40)/7;
+  days.forEach((d,i)=>{const h=Math.round((d.sum/max)*125),x=24+i*bw,y=152-h;ctx.fillStyle='#818cf8';ctx.beginPath();ctx.roundRect(x,y,Math.max(16,bw-18),h,6);ctx.fill();ctx.fillStyle='#94a3b8';ctx.font='11px system-ui';ctx.fillText(d.label,x,174);});
+}
+
+function compressCover(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),mw=960;let w=img.width,h=img.height;if(w>mw){h=Math.round(h*mw/w);w=mw;}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);res(c.toDataURL('image/jpeg',.76));};img.onerror=rej;img.src=r.result;};r.onerror=rej;r.readAsDataURL(file);});}
+
+function openProjectModal(pid=null){
+  const p=pid?{id:pid,...S.projects[pid]}:{title:'',category:'Dasturlash',course:'2-kurs',format:'ZIP',price:15000,description:'',hidden:false,coverData:''};
+  let coverData=p.coverData||'';
+  const m=modal(`<h3>${pid?'Tahrirlash':'Yangi loyiha'}</h3><form id="pf"><div class="field"><label class="lbl">Nomi</label><input class="inp" id="pTitle" value="${esc(p.title)}" required></div><div class="field"><label class="lbl">Tavsif</label><textarea class="inp" id="pDesc" rows="2">${esc(p.description||'')}</textarea></div><div class="grid2"><div class="field"><label class="lbl">Kategoriya</label><input class="inp" id="pCat" value="${esc(p.category)}" required></div><div class="field"><label class="lbl">Narx (UZS)</label><input class="inp" id="pPrice" type="number" value="${Number(p.price||0)}" required></div><div class="field"><label class="lbl">Kurs</label><select class="inp" id="pCourse">${['1-kurs','2-kurs','3-kurs','4-kurs'].map(x=>`<option ${p.course===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="field"><label class="lbl">Format</label><select class="inp" id="pFmt">${['DOCX','PPTX','PDF','ZIP'].map(x=>`<option ${p.format===x?'selected':''}>${x}</option>`).join('')}</select></div></div><div class="field"><label class="lbl">Muqova rasm</label><input type="file" id="pCover" accept="image/*" class="inp"></div><div class="field"><label class="lbl">Fayl URL</label><input class="inp" id="pFileUrl" placeholder="https://..."></div><label class="switch"><input type="checkbox" id="pHidden" ${p.hidden?'checked':''}> Yashirish</label><button class="btn btn-primary" style="width:100%" type="submit">Saqlash</button></form>`);
+  m.el.querySelector('#pCover').onchange=async e=>{const f=e.target.files[0];if(f)coverData=await compressCover(f);};
+  m.el.querySelector('#pf').onsubmit=async e=>{
+    e.preventDefault();
+    const id=pid||db.ref('projects').push().key;
+    const updates={['projects/'+id]:{title:m.el.querySelector('#pTitle').value.trim(),description:m.el.querySelector('#pDesc').value.trim(),category:m.el.querySelector('#pCat').value.trim(),price:Number(m.el.querySelector('#pPrice').value),course:m.el.querySelector('#pCourse').value,format:m.el.querySelector('#pFmt').value,hidden:m.el.querySelector('#pHidden').checked,coverData,createdAt:p.createdAt||Date.now()}};
+    const fu=m.el.querySelector('#pFileUrl').value.trim();
+    if(fu)updates['project_files/'+id]={url:fu,updatedAt:Date.now()};
+    await db.ref().update(updates);toast('Saqlandi ✅','ok');m.close();
+  };
+}
+
+function renderProjects(){
+  const q=($('pSearch').value||'').toLowerCase();
+  $('projTbody').innerHTML=Object.entries(S.projects).filter(([,v])=>`${v.title} ${v.category}`.toLowerCase().includes(q)).map(([id,p])=>`<tr><td>${p.coverData?`<img class="thumb" src="${esc(p.coverData)}">`:'—'}</td><td><b>${esc(p.title)}</b></td><td>${esc(p.course||'')} · ${esc(p.format||'')}</td><td class="mono">${fmt(p.price)}</td><td><span class="tag ${p.hidden?'tag-warn':'tag-ok'}">${p.hidden?'Hidden':'Active'}</span></td><td><button class="btn btn-ghost btn-sm p-edit" data-id="${esc(id)}">✎</button> <button class="btn btn-bad btn-sm p-del" data-id="${esc(id)}">✕</button></td></tr>`).join('');
+  $('projTbody').querySelectorAll('.p-edit').forEach(b=>b.onclick=()=>openProjectModal(b.dataset.id));
+  $('projTbody').querySelectorAll('.p-del').forEach(b=>b.onclick=async()=>{await db.ref('projects/'+b.dataset.id).remove();await db.ref('project_files/'+b.dataset.id).remove().catch(()=>{});toast('O‘chirildi','ok');});
+}
+
+function renderPurchases(){
+  $('payTbody').innerHTML=Object.entries(S.purchases).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)).map(([id,p])=>`<tr><td><b>${esc(p.studentName)}</b><div style="font-size:11.5px;color:var(--muted)">${esc(p.studentContact)}</div></td><td>${esc(p.premiumPlan||(p.isAiPremium?'👑 AI PRO':(S.projects[p.projectId]?.title||p.projectId)))}</td><td class="mono">${fmt(p.paidAmount)}</td><td><button class="btn btn-ghost btn-sm pay-rc" data-id="${esc(id)}">Chek</button></td><td><span class="tag ${p.status==='approved'?'tag-ok':(p.status==='rejected'?'tag-bad':'tag-warn')}">${esc(p.status)}</span></td><td><button class="btn btn-ok btn-sm pay-ok" data-id="${esc(id)}">✓</button> <button class="btn btn-bad btn-sm pay-no" data-id="${esc(id)}">✕</button></td></tr>`).join('');
+  $('payTbody').querySelectorAll('.pay-rc').forEach(b=>b.onclick=()=>viewReceipt(b.dataset.id));
+  $('payTbody').querySelectorAll('.pay-ok').forEach(b=>b.onclick=()=>setPay(b.dataset.id,'approved'));
+  $('payTbody').querySelectorAll('.pay-no').forEach(b=>b.onclick=()=>setPay(b.dataset.id,'rejected'));
+}
 async function viewReceipt(id){const d=(await db.ref('receipts/'+id).once('value')).val();if(!d?.data)return toast('Chek yo‘q','err');modal(`<img src="${esc(d.data)}" style="width:100%;border-radius:14px">`);}
-async function setPay(id,status){const p=S.purchases[id];if(!p)return;const patch={status,approvedAt:Date.now()};if(status==='approved'&&p.isAiPremium)patch.expiresAt=Date.now()+30*864e5;await db.ref('purchases/'+id).update(patch);toast('Yangilandi: '+status,'ok');}
+async function setPay(id,status){const p=S.purchases[id];if(!p)return;const days=Number(p.premiumDays||30);const patch={status,approvedAt:Date.now()};if(status==='approved'&&p.isAiPremium)patch.expiresAt=Date.now()+days*864e5;await db.ref('purchases/'+id).update(patch);toast('Yangilandi: '+status,'ok');}
 
 function openChatModal(threadId,title,contact){
   const m=modal('');
@@ -119,10 +277,49 @@ function openChatModal(threadId,title,contact){
   const orig=m.close; m.close=()=>{delete window.__refreshAdmChat;orig();};
 }
 
-function renderOrders(){$('ordTbody').innerHTML=Object.entries(S.orders).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)).map(([id,o])=>`<tr><td><b>${esc(o.studentName)}</b></td><td>${esc(o.studentContact)}</td><td>${esc(o.topic)}</td><td>${new Date(o.createdAt||0).toLocaleDateString()}</td><td><button class="btn btn-primary btn-sm" onclick="openChatModal('order_${id}','Zakaz: ${esc(o.studentName)}','${esc(o.studentContact)}')">Yozish</button></td></tr>`).join('');}
-function renderUsers(){const entries=Object.entries(S.profiles);$('usersTbody').innerHTML=entries.length?entries.map(([uid,u])=>`<tr><td>${u.avatar?`<img src="${esc(u.avatar)}" style="width:34px;height:34px;border-radius:50%;object-fit:cover">`:'—'}</td><td><b>${esc(u.name||'—')}</b></td><td>${esc(u.contact||'—')}</td><td>${esc(u.course||'')}</td><td><button class="btn btn-ghost btn-sm" onclick="openChatModal('user_${uid}','${esc(u.name)}','${esc(u.contact)}')">Yozish</button></td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--muted)">Talabalar hali yo‘q.</td></tr>';}
-function renderSupport(){$('supTbody').innerHTML=Object.entries(S.support).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)).map(([id,s])=>`<tr><td><b>${esc(s.studentName||'Talaba')}</b></td><td>${esc(s.studentContact||'—')}</td><td>${esc(s.message||'')}</td><td><span class="tag ${s.status==='closed'?'tag-ok':'tag-warn'}">${esc(s.status||'open')}</span></td><td><button class="btn btn-primary btn-sm" onclick="openChatModal('support_${id}','Support: ${esc(s.studentName)}','${esc(s.studentContact)}')">Javob</button></td></tr>`).join('');}
-async function saveSettings(){await db.ref('settings').update({announcement:$('sAnn').value.trim(),tg_support:($('sTg').value.trim()||'@abdulloh_20070804'),ai_price:Number($('sAiPrice').value||25000),maintenance:$('sMaint').checked,admin_uids:$('sAdminUids').value.split(',').map(x=>x.trim()).filter(Boolean)});toast('Saqlandi ✅','ok');}
+function renderOrders(){$('ordTbody').innerHTML=Object.entries(S.orders).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)).map(([id,o])=>`<tr><td><b>${esc(o.studentName)}</b></td><td>${esc(o.studentContact)}</td><td>${esc(o.topic)}</td><td>${new Date(o.createdAt||0).toLocaleDateString()}</td><td><button class="btn btn-primary btn-sm ord-chat" data-id="${esc(id)}">Yozish</button></td></tr>`).join('');$('ordTbody').querySelectorAll('.ord-chat').forEach(b=>b.onclick=()=>{const o=S.orders[b.dataset.id];openChatModal('order_'+b.dataset.id,'Zakaz: '+(o?.studentName||''),o?.studentContact||'');});}
+function renderUsers(){const entries=Object.entries(S.profiles);$('usersTbody').innerHTML=entries.length?entries.map(([uid,u])=>`<tr><td>${u.avatar?`<img src="${esc(u.avatar)}" style="width:34px;height:34px;border-radius:50%;object-fit:cover">`:'—'}</td><td><b>${esc(u.name||'—')}</b></td><td>${esc(u.contact||'—')}</td><td>${esc(u.course||'')}</td><td><button class="btn btn-ghost btn-sm u-chat" data-uid="${esc(uid)}">Yozish</button></td></tr>`).join(''):'<tr><td colspan="5" style="color:var(--muted)">Talabalar hali yo‘q.</td></tr>';$('usersTbody').querySelectorAll('.u-chat').forEach(b=>b.onclick=()=>{const u=S.profiles[b.dataset.uid];openChatModal('user_'+b.dataset.uid,u?.name||'Talaba',u?.contact||'');});}
+function renderSupport(){$('supTbody').innerHTML=Object.entries(S.support).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0)).map(([id,s])=>`<tr><td><b>${esc(s.studentName||'Talaba')}</b></td><td>${esc(s.studentContact||'—')}</td><td>${esc(s.message||'')}</td><td><span class="tag ${s.status==='closed'?'tag-ok':'tag-warn'}">${esc(s.status||'open')}</span></td><td><button class="btn btn-primary btn-sm sup-chat" data-id="${esc(id)}">Javob</button></td></tr>`).join('');$('supTbody').querySelectorAll('.sup-chat').forEach(b=>b.onclick=()=>{const s=S.support[b.dataset.id];openChatModal('support_'+b.dataset.id,'Support: '+(s?.studentName||''),s?.studentContact||'');});}
+function renderForum(){const rows=Object.entries(S.forum||{}).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));$('forumTbody').innerHTML=rows.map(([id,m])=>`<tr><td><b>${esc(m.author||'Talaba')}</b></td><td>${esc(m.course||'—')}</td><td>${esc(m.text||'')}</td><td>${new Date(m.createdAt||0).toLocaleString()}</td><td><button class="btn btn-bad btn-sm f-del" data-id="${esc(id)}">✕</button></td></tr>`).join('')||'<tr><td colspan="5" style="color:var(--muted)">Xabarlar yo‘q.</td></tr>';$('forumTbody').querySelectorAll('.f-del').forEach(b=>b.onclick=()=>db.ref('forum_messages/'+b.dataset.id).remove());}
+
+// Kartalar va Promo-kodlar
+function renderCards(){
+  const entries=Object.entries(S.cards||{});
+  $('cardsList').innerHTML=entries.length?entries.map(([id,c])=>`<div class="card-item"><div><b>${esc(c.bank||'Karta')}</b> · <span class="mono">${esc(c.number)}</span><div style="font-size:12px;color:var(--muted)">${esc(c.holder)}</div></div><button class="btn btn-bad btn-sm c-del" data-id="${esc(id)}">O‘chirish</button></div>`).join(''):'<div style="color:var(--muted);font-size:12.5px">Hali karta qo‘shilmagan.</div>';
+  $('cardsList').querySelectorAll('.c-del').forEach(b=>b.onclick=async()=>{await db.ref('settings/cards/'+b.dataset.id).remove();toast('Karta o‘chirildi','ok');});
+}
+$('cardForm').onsubmit=async e=>{
+  e.preventDefault();
+  const bank=$('cBank').value.trim(), number=$('cNum').value.trim(), holder=$('cHolder').value.trim();
+  if(!bank||!number||!holder)return;
+  await db.ref('settings/cards').push({bank,number,holder,createdAt:Date.now()});
+  $('cardForm').reset(); toast('Plastik karta qo‘shildi ✅','ok');
+};
+
+function renderPromos(){
+  const entries=Object.entries(S.promos||{});
+  $('promosList').innerHTML=entries.length?entries.map(([code,p])=>`<div class="card-item"><div><b class="mono">${esc(code)}</b> · ${p.type==='percent'?`${esc(p.value)}%`:`${fmt(p.value)} UZS`} <span class="tag ${p.active===false?'tag-bad':'tag-ok'}">${p.active===false?'Off':'Active'}</span></div><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm pr-tog" data-code="${esc(code)}">Toggle</button><button class="btn btn-bad btn-sm pr-del" data-code="${esc(code)}">✕</button></div></div>`).join(''):'<div style="color:var(--muted);font-size:12.5px">Promo-kodlar yo‘q.</div>';
+  $('promosList').querySelectorAll('.pr-tog').forEach(b=>b.onclick=async()=>{const cur=S.promos[b.dataset.code]?.active!==false;await db.ref('settings/promos/'+b.dataset.code+'/active').set(!cur);});
+  $('promosList').querySelectorAll('.pr-del').forEach(b=>b.onclick=async()=>{await db.ref('settings/promos/'+b.dataset.code).remove();toast('Kod o‘chirildi','ok');});
+}
+$('promoForm').onsubmit=async e=>{
+  e.preventDefault();
+  const code=$('prCode').value.trim().toUpperCase(), type=$('prType').value, value=Number($('prVal').value);
+  if(!code||!value)return;
+  await db.ref('settings/promos/'+code).set({type,value,active:true,createdAt:Date.now()});
+  $('promoForm').reset(); toast('Promo-kod saqlandi ✅','ok');
+};
+
+async function saveSettings(){
+  await db.ref('settings').update({
+    announcement:$('sAnn').value.trim(),
+    tg_support:($('sTg').value.trim()||'@abdulloh_20070804'),
+    ai_price:Number($('sAiPrice').value||25000),
+    maintenance:$('sMaint').checked,
+    admin_uids:$('sAdminUids').value.split(',').map(x=>x.trim()).filter(Boolean)
+  });
+  toast('Sozlamalar saqlandi ✅','ok');
+}
 </script>
 </body>
 </html>
