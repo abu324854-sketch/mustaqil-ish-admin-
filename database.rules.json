@@ -1,0 +1,54 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "projects": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "project_files": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "reviews": {
+      ".read": true,
+      ".write": true
+    },
+    "forum_messages": {
+      ".read": true,
+      ".write": true
+    },
+    "profiles": {
+      ".read": "auth != null",
+      ".write": true
+    },
+    "purchases": {
+      ".read": true,
+      ".write": true
+    },
+    "receipts": {
+      ".read": "auth != null",
+      ".write": true
+    },
+    "orders": {
+      ".read": true,
+      ".write": true
+    },
+    "support": {
+      ".read": true,
+      ".write": true
+    },
+    "messages": {
+      ".read": true,
+      ".write": true
+    },
+    "settings": {
+      ".read": true,
+      ".write": "auth != null"
+    },
+    "audit_logs": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    }
+  }
+}
