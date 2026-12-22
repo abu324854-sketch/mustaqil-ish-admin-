@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4f6fb">
-<title>EDUProjects PRO · Admin Panel</title>
+<title>EDUProjects PRO · Ultimate Admin Panel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -96,6 +96,7 @@ th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05
 .item-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--surface2);border:1px solid var(--border);margin-bottom:8px;flex-wrap:wrap}
 #toasts{position:fixed;right:18px;bottom:18px;z-index:120;display:flex;flex-direction:column;gap:8px;width:min(92vw,340px)}
 .toast{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:12px;padding:12px 14px;font-size:13px;box-shadow:var(--shadow)}
+.toast.ok{border-left-color:var(--ok)}.toast.err{border-left-color:var(--bad)}.toast.warn{border-left-color:var(--warn)}
 
 @media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-charts{grid-template-columns:1fr}}
 @media(max-width:860px){
@@ -295,11 +296,16 @@ const auth = firebase.auth(), db = firebase.database();
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => Number(n || 0).toLocaleString('ru-RU');
-const toast = (m, t='') => { const e=document.createElement('div'); e.className='toast '+t; e.textContent=m; $('toasts').appendChild(e); setTimeout(()=>{e.style.opacity='0';setTimeout(()=>e.remove(),260);},3200); };
+const toast = (m, t='') => { const e=document.createElement('div'); e.className='toast '+t; e.textContent=m; $('toasts').appendChild(e); setTimeout(()=>{e.style.opacity='0';setTimeout(()=>e.remove(),260);},3400); };
 const openModal = h => { const o=document.createElement('div'); o.className='overlay'; o.innerHTML=`<div class="modal">${h}</div>`; const close=()=>o.remove(); o.addEventListener('mousedown',e=>{if(e.target===o)close();}); document.body.appendChild(o); return{el:o.firstChild,close}; };
 
 const S = {projects:{},purchases:{},orders:{},profiles:{},support:{},messages:{},forum:{},settings:{},cards:{},promos:{}};
 let currentAdmin=null, started=false;
+
+function normalizeCardsMap(rawSettings){
+  const s = rawSettings || {};
+  return (s.cards && typeof s.cards === 'object') ? s.cards : {};
+}
 
 function showSec(sec){
   $('pageTitleLbl').textContent = sec.charAt(0).toUpperCase()+sec.slice(1);
@@ -320,13 +326,15 @@ $('logoutBtn').onclick=()=>auth.signOut();
 
 auth.onAuthStateChanged(async user=>{
   if(!user){ currentAdmin=null; $('loginScreen').classList.remove('hidden'); $('appScreen').classList.add('hidden'); return; }
-  const snap = await db.ref('settings/admin_uids').get();
-  const raw = snap.val();
-  const list = Array.isArray(raw)?raw.map(String):(raw&&typeof raw==='object'?Object.values(raw).map(String):[]);
-  if(list.length && !list.includes(user.uid)){
-    $('loginErr').textContent='Bu akkaunt admin ro‘yxatida yo‘q.';
-    await auth.signOut(); return;
-  }
+  try{
+    const snap = await db.ref('settings/admin_uids').get();
+    const raw = snap.val();
+    const list = Array.isArray(raw)?raw.map(String):(raw&&typeof raw==='object'?Object.values(raw).map(String):[]);
+    if(list.length && !list.includes(user.uid)){
+      $('loginErr').textContent='Bu akkaunt admin ro‘yxatida yo‘q.';
+      await auth.signOut(); return;
+    }
+  }catch(_){}
   currentAdmin=user;
   $('admEmailLbl').textContent=user.email||'Admin';
   $('admAvatar').textContent=(user.email||'A').charAt(0).toUpperCase();
@@ -343,7 +351,16 @@ function startListeners(){
   db.ref('support').on('value',s=>{S.support=s.val()||{};renderDash();renderSupport();});
   db.ref('forum_messages').on('value',s=>{S.forum=s.val()||{};renderForum();});
   db.ref('messages').on('value',s=>{S.messages=s.val()||{};if(window.__refChat)window.__refChat();});
-  db.ref('settings').on('value',s=>{S.settings=s.val()||{};S.cards=S.settings.cards||{};S.promos=S.settings.promos||{};syncSettings();renderCards();renderPromos();});
+  db.ref('settings').on('value',s=>{
+    const val = s.val() || {};
+    S.settings = val;
+    const serverCards = normalizeCardsMap(val);
+    if(Object.keys(serverCards).length > 0 || !val.cards){
+      S.cards = serverCards;
+    }
+    S.promos = val.promos || {};
+    syncSettings(); renderCards(); renderPromos();
+  });
 }
 
 function syncSettings(){
@@ -419,9 +436,16 @@ function renderProjects(){
   $('projTbody').querySelectorAll('.p-d').forEach(b=>b.onclick=async()=>{await db.ref(`projects/${b.dataset.id}`).remove();toast('O‘chirildi','ok');});
 }
 
+function openStudentEdit(uid){
+  const u=S.profiles[uid]||{};
+  const m=openModal(`<h3>Talaba profilini tahrirlash</h3><form id="seF" style="margin-top:12px"><div class="grid2"><div class="field"><label class="lbl">Ism-familiya</label><input class="inp" id="seN" value="${esc(u.name||'')}"></div><div class="field"><label class="lbl">Username</label><input class="inp" id="seU" value="${esc(u.username||'')}"></div><div class="field"><label class="lbl">Email</label><input class="inp" id="seE" value="${esc(u.email||'')}"></div><div class="field"><label class="lbl">Aloqa</label><input class="inp" id="seC" value="${esc(u.contact||'')}"></div></div><button class="btn btn-primary" style="width:100%" type="submit">Saqlash</button></form>`);
+  m.el.querySelector('#seF').onsubmit=async e=>{e.preventDefault();await db.ref(`profiles/${uid}`).update({name:m.el.querySelector('#seN').value.trim(),username:m.el.querySelector('#seU').value.trim(),email:m.el.querySelector('#seE').value.trim(),contact:m.el.querySelector('#seC').value.trim(),updatedAt:Date.now()});toast('Yangilandi ✅','ok');m.close();};
+}
+
 function renderStudents(){
   const buys=Object.values(S.purchases), entries=Object.entries(S.profiles);
-  $('studentsTbody').innerHTML=entries.length?entries.map(([uid,u])=>{const c=buys.filter(p=>p.deviceId===uid&&p.status==='approved').length,bl=!!u.blocked;return`<tr><td><b>${esc(u.name||'Talaba')}</b></td><td class="mono">${esc(u.username||'—')}</td><td>${esc(u.email||u.contact||'—')}</td><td>${u.createdAt?new Date(u.createdAt).toLocaleDateString():'—'}</td><td><b>${c}</b></td><td><span class="tag ${bl?'tag-bad':'tag-ok'}">${bl?'Bloklangan':'Faol'}</span></td><td><button class="btn btn-ghost btn-sm u-c" data-uid="${esc(uid)}">Chat</button> <button class="btn btn-warn btn-sm u-b" data-uid="${esc(uid)}" data-b="${bl?'0':'1'}">${bl?'Ochish':'Bloklash'}</button></td></tr>`;}).join(''):'<tr><td colspan="7" style="color:var(--muted)">Talabalar yo‘q.</td></tr>';
+  $('studentsTbody').innerHTML=entries.length?entries.map(([uid,u])=>{const c=buys.filter(p=>p.deviceId===uid&&p.status==='approved').length,bl=!!u.blocked;return`<tr><td><b>${esc(u.name||'Talaba')}</b></td><td class="mono">${esc(u.username||'—')}</td><td>${esc(u.email||u.contact||'—')}</td><td>${u.createdAt?new Date(u.createdAt).toLocaleDateString():'—'}</td><td><b>${c}</b></td><td><span class="tag ${bl?'tag-bad':'tag-ok'}">${bl?'Bloklangan':'Faol'}</span></td><td><button class="btn btn-ghost btn-sm u-e" data-uid="${esc(uid)}">Tahrir</button> <button class="btn btn-ghost btn-sm u-c" data-uid="${esc(uid)}">Chat</button> <button class="btn btn-warn btn-sm u-b" data-uid="${esc(uid)}" data-b="${bl?'0':'1'}">${bl?'Ochish':'Bloklash'}</button></td></tr>`;}).join(''):'<tr><td colspan="7" style="color:var(--muted)">Talabalar yo‘q.</td></tr>';
+  $('studentsTbody').querySelectorAll('.u-e').forEach(b=>b.onclick=()=>openStudentEdit(b.dataset.uid));
   $('studentsTbody').querySelectorAll('.u-c').forEach(b=>{const u=S.profiles[b.dataset.uid];b.onclick=()=>openChat('user_'+b.dataset.uid,u?.name||'Talaba',u?.contact||'');});
   $('studentsTbody').querySelectorAll('.u-b').forEach(b=>b.onclick=async()=>{await db.ref(`profiles/${b.dataset.uid}/blocked`).set(b.dataset.b==='1');toast('Yangilandi','ok');});
 }
@@ -467,14 +491,63 @@ function renderForum(){
   $('forumTbody').querySelectorAll('.f-d').forEach(b=>b.onclick=async()=>{await db.ref(`forum_messages/${b.dataset.id}`).remove();toast('O‘chirildi','ok');});
 }
 
-$('saveAiBtn').onclick=async()=>{await db.ref('settings').update({ai_price:Number($('aiBasePrice').value||25000),ai_free_quota:Number($('aiFreeQuota').value||5),ai_modules:{agent:$('aiEnAgent').checked,referat:$('aiEnRef').checked,slides:$('aiEnSlides').checked,test:$('aiEnTest').checked,pdf:$('aiEnPdf').checked}});toast('AI saqlandi ✅','ok');};
+$('saveAiBtn').onclick=async()=>{
+  await db.ref('settings').update({
+    ai_price:Number($('aiBasePrice').value||25000),
+    ai_free_quota:Number($('aiFreeQuota').value||5),
+    ai_modules:{agent:$('aiEnAgent').checked,referat:$('aiEnRef').checked,slides:$('aiEnSlides').checked,test:$('aiEnTest').checked,pdf:$('aiEnPdf').checked}
+  });
+  toast('AI saqlandi ✅','ok');
+};
 
+// Karta raqami yo'qolib ketmasligi uchun xavfsiz CRUD
 function renderCards(){
-  const entries=Object.entries(S.cards||{});
-  $('cardsList').innerHTML=entries.length?entries.map(([id,c])=>`<div class="item-row"><div><b>${esc(c.bank||'Karta')}</b> · <span class="mono">${esc(c.number)}</span><div style="font-size:12px;color:var(--muted)">${esc(c.holder)}</div></div><button class="btn btn-bad btn-sm c-d" data-id="${esc(id)}">O‘chirish</button></div>`).join(''):'<div style="color:var(--muted)">Kartalar yo‘q.</div>';
-  $('cardsList').querySelectorAll('.c-d').forEach(b=>b.onclick=async()=>{await db.ref(`settings/cards/${b.dataset.id}`).remove();toast('O‘chirildi','ok');});
+  const entries = Object.entries(S.cards || {}).filter(([, c]) => c && (c.number || c.bank));
+  $('cardsList').innerHTML = entries.length
+    ? entries.map(([id, c]) => `
+        <div class="item-row">
+          <div>
+            <b>${esc(c.bank || 'Karta')}</b> · <span class="mono">${esc(c.number || '')}</span>
+            <div style="font-size:12px;color:var(--muted)">${esc(c.holder || '')}</div>
+          </div>
+          <button class="btn btn-bad btn-sm c-d" data-id="${esc(id)}">O‘chirish</button>
+        </div>
+      `).join('')
+    : '<div style="color:var(--muted)">Kartalar yo‘q.</div>';
+
+  $('cardsList').querySelectorAll('.c-d').forEach(b => {
+    b.onclick = async () => {
+      try {
+        await db.ref(`settings/cards/${b.dataset.id}`).remove();
+        delete S.cards[b.dataset.id];
+        renderCards();
+        toast('Karta o‘chirildi', 'ok');
+      } catch (err) {
+        toast('O‘chirishda xato: ' + (err.message || err), 'err');
+      }
+    };
+  });
 }
-$('cardForm').onsubmit=async e=>{e.preventDefault();await db.ref('settings/cards').push({bank:$('cBank').value.trim(),number:$('cNum').value.trim(),holder:$('cHolder').value.trim(),createdAt:Date.now()});$('cardForm').reset();toast('Karta qo‘shildi ✅','ok');};
+
+$('cardForm').onsubmit = async e => {
+  e.preventDefault();
+  const bank = $('cBank').value.trim();
+  const number = $('cNum').value.trim().replace(/\s+/g, ' ');
+  const holder = $('cHolder').value.trim();
+  if (!number) return toast('Karta raqamini kiriting', 'warn');
+
+  try {
+    const ref = db.ref('settings/cards').push();
+    const payload = { bank, number, holder, createdAt: Date.now() };
+    await ref.set(payload);
+    S.cards = { ...(S.cards || {}), [ref.key]: payload };
+    renderCards();
+    $('cardForm').reset();
+    toast('Karta saqlandi ✅', 'ok');
+  } catch (err) {
+    toast('Saqlashda xato (Rules/Auth): ' + (err.message || err), 'err');
+  }
+};
 
 function renderPromos(){
   const entries=Object.entries(S.promos||{});
